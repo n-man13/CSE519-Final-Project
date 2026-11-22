@@ -9,6 +9,7 @@ import subprocess
 from dataclasses import dataclass
 from typing import Protocol
 from urllib import request
+from urllib.error import HTTPError
 
 
 def process_memory_bytes() -> int | None:
@@ -86,10 +87,16 @@ class OllamaModel:
     model: str
     endpoint: str = "http://localhost:11434/api/generate"
     name: str = "ollama"
+    keep_alive: str | int = "5m"
 
     def complete(self, prompt: str) -> str:
         payload = json.dumps(
-            {"model": self.model, "prompt": prompt, "stream": False}
+            {
+                "model": self.model,
+                "prompt": prompt,
+                "stream": False,
+                "keep_alive": self.keep_alive,
+            }
         ).encode("utf-8")
         http_request = request.Request(
             self.endpoint,
@@ -100,6 +107,16 @@ class OllamaModel:
         try:
             with request.urlopen(http_request, timeout=120) as response:
                 body = json.loads(response.read().decode("utf-8"))
+        except HTTPError as error:
+            if error.code == 404:
+                raise RuntimeError(
+                    f"Ollama model {self.model!r} was not found. "
+                    f"Install it with 'ollama pull {self.model}'."
+                ) from error
+            raise RuntimeError(
+                f"Could not query Ollama at {self.endpoint}: HTTP "
+                f"{error.code}: {error.reason}"
+            ) from error
         except Exception as error:
             raise RuntimeError(
                 f"Could not query Ollama at {self.endpoint}: {error}"
@@ -109,3 +126,110 @@ class OllamaModel:
         if not isinstance(result, str) or not result.strip():
             raise RuntimeError("Ollama returned no usable text response.")
         return result.strip()
+
+    def validate_model(self) -> None:
+        """Raise a clear error before a run if this model is not installed."""
+        base_endpoint = self.endpoint.rsplit("/api/", 1)[0]
+        tags_endpoint = f"{base_endpoint}/api/tags"
+        http_request = request.Request(tags_endpoint, method="GET")
+        try:
+            with request.urlopen(http_request, timeout=10) as response:
+                body = json.loads(response.read().decode("utf-8"))
+        except Exception as error:
+            raise RuntimeError(
+                f"Could not check installed Ollama models at {tags_endpoint}: "
+                f"{error}"
+            ) from error
+
+        models = body.get("models")
+        if not isinstance(models, list):
+            raise RuntimeError(
+                f"Ollama returned an invalid model list from {tags_endpoint}."
+            )
+
+        requested = self.model.casefold()
+        requested_base = requested.split(":", 1)[0]
+        available = []
+        for model in models:
+            if not isinstance(model, dict):
+                continue
+            name = model.get("name")
+            if isinstance(name, str):
+                available.append(name)
+
+        for name in available:
+            normalized = name.casefold()
+            if (
+                normalized == requested
+                or normalized.split(":", 1)[0] == requested
+                or normalized.split(":", 1)[0] == requested_base
+            ):
+                return
+
+        available_text = ", ".join(available) if available else "(none)"
+        raise RuntimeError(
+            f"Ollama model {self.model!r} is not installed. "
+            f"Available models: {available_text}. "
+            f"Install it with 'ollama pull {self.model}'."
+        )
+
+    def memory_usage(self) -> dict[str, int | None]:
+        """Return loaded Ollama memory attributed to this model."""
+        base_endpoint = self.endpoint.rsplit("/api/", 1)[0]
+        ps_endpoint = f"{base_endpoint}/api/ps"
+        http_request = request.Request(ps_endpoint, method="GET")
+        try:
+            with request.urlopen(http_request, timeout=10) as response:
+                body = json.loads(response.read().decode("utf-8"))
+        except Exception:
+            return {
+                "loaded_bytes": None,
+                "ram_bytes": None,
+                "vram_bytes": None,
+            }
+
+        models = body.get("models")
+        if not isinstance(models, list):
+            return {
+                "loaded_bytes": None,
+                "ram_bytes": None,
+                "vram_bytes": None,
+            }
+
+        requested_names = {
+            self.model.casefold(),
+            self.model.split(":", 1)[0].casefold(),
+        }
+        for model in models:
+            if not isinstance(model, dict):
+                continue
+            running_name = model.get("name")
+            if not isinstance(running_name, str):
+                continue
+            running_names = {
+                running_name.casefold(),
+                running_name.split(":", 1)[0].casefold(),
+            }
+            if requested_names.isdisjoint(running_names):
+                continue
+
+            loaded = model.get("size")
+            vram = model.get("size_vram")
+            loaded_bytes = loaded if isinstance(loaded, int) else None
+            vram_bytes = vram if isinstance(vram, int) else None
+            ram_bytes = (
+                loaded_bytes - vram_bytes
+                if loaded_bytes is not None and vram_bytes is not None
+                else None
+            )
+            return {
+                "loaded_bytes": loaded_bytes,
+                "ram_bytes": ram_bytes,
+                "vram_bytes": vram_bytes,
+            }
+
+        return {
+            "loaded_bytes": 0,
+            "ram_bytes": 0,
+            "vram_bytes": 0,
+        }

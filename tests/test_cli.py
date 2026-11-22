@@ -19,7 +19,11 @@ class FakeModel:
 def test_cli_runs_requested_number_of_games_with_random_words(
     monkeypatch, tmp_path, capsys
 ):
-    monkeypatch.setattr(cli, "OllamaModel", lambda model, name: FakeModel())
+    monkeypatch.setattr(
+        cli,
+        "OllamaModel",
+        lambda model, name, keep_alive="5m": FakeModel(),
+    )
     output = tmp_path / "games.json"
 
     monkeypatch.setattr(
@@ -37,7 +41,11 @@ def test_cli_runs_requested_number_of_games_with_random_words(
 
 
 def test_cli_prompts_when_game_count_is_missing(monkeypatch, tmp_path):
-    monkeypatch.setattr(cli, "OllamaModel", lambda model, name: FakeModel())
+    monkeypatch.setattr(
+        cli,
+        "OllamaModel",
+        lambda model, name, keep_alive="5m": FakeModel(),
+    )
     monkeypatch.setattr("builtins.input", lambda prompt: "1")
     output = tmp_path / "games.json"
     monkeypatch.setattr(
@@ -58,3 +66,50 @@ def test_cli_rejects_non_positive_game_count(monkeypatch, games):
 
     with pytest.raises(SystemExit):
         cli.main()
+
+
+def test_cli_uses_separate_questioner_and_answerer_models(monkeypatch, tmp_path):
+    created = []
+
+    class SeparateFakeModel:
+        def __init__(self, model, name, keep_alive="5m"):
+            self.model = model
+            self.name = name
+            self.keep_alive = keep_alive
+            created.append(self)
+
+        def complete(self, prompt):
+            if "Answer this question with only" in prompt:
+                return "no"
+            return "GUESS: penguin"
+
+    monkeypatch.setattr(cli, "OllamaModel", SeparateFakeModel)
+    output = tmp_path / "separate.json"
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "twenty_questions.cli",
+            "--questioner-model",
+            "llama3.2",
+            "--answerer-model",
+            "qwen2.5:7b",
+            "--keep-alive",
+            "10m",
+            "--secret-word",
+            "penguin",
+            "--games",
+            "1",
+            "--output",
+            str(output),
+        ],
+    )
+
+    cli.main()
+
+    assert [(model.model, model.keep_alive) for model in created] == [
+        ("llama3.2", "10m"),
+        ("qwen2.5:7b", "10m"),
+    ]
+    payload = json.loads(output.read_text(encoding="utf-8"))
+    assert payload["games"][0]["questioner_model"] == "llama3.2"
+    assert payload["games"][0]["answerer_model"] == "qwen2.5:7b"

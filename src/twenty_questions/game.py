@@ -21,6 +21,8 @@ class Turn:
     raw_response: str
     response_latency_seconds: float = 0.0
     answer_latency_seconds: float | None = None
+    questioner_memory: dict[str, int | None] | None = None
+    answerer_memory: dict[str, int | None] | None = None
 
 
 @dataclass(frozen=True)
@@ -86,6 +88,7 @@ class TwentyQuestionsGame:
             question_started = time.perf_counter()
             raw_response = questioner.complete(prompt).strip()
             question_latency = time.perf_counter() - question_started
+            questioner_memory = TwentyQuestionsGame._model_memory(questioner)
             question, guess = self._parse_questioner_response(raw_response, guess_only)
             if guess is not None and guess.casefold() == secret_word.casefold():
                 turns.append(
@@ -96,6 +99,7 @@ class TwentyQuestionsGame:
                         guess,
                         raw_response,
                         question_latency,
+                        questioner_memory=questioner_memory,
                     )
                 )
                 won = True
@@ -115,6 +119,7 @@ class TwentyQuestionsGame:
                 raw_answer = answerer.complete(prompt).strip()
                 answer_latency += time.perf_counter() - answer_started
                 answer = self._parse_answer(raw_answer)
+                answerer_memory = TwentyQuestionsGame._model_memory(answerer)
                 if answer is not None:
                     break
             if answer is None:
@@ -131,6 +136,8 @@ class TwentyQuestionsGame:
                     raw_response,
                     question_latency,
                     answer_latency,
+                    questioner_memory,
+                    answerer_memory,
                 )
             )
             history.append(f"Q: {question}\nA: {answer}")
@@ -235,6 +242,12 @@ class TwentyQuestionsGame:
         total_latency += sum(
             turn.answer_latency_seconds or 0.0 for turn in result.turns
         )
+        questioner_memory = TwentyQuestionsGame._memory_summary(
+            result.turns, "questioner_memory"
+        )
+        answerer_memory = TwentyQuestionsGame._memory_summary(
+            result.turns, "answerer_memory"
+        )
         return {
             "guess_score": 1.0 if result.won else 0.0,
             "questions_used": result.questions_used,
@@ -257,9 +270,61 @@ class TwentyQuestionsGame:
                 else None
             ),
             "total_latency_seconds": total_latency,
+            "host_ram_bytes_delta": memory_delta,
+            "host_vram_bytes_delta": vram_delta,
+            "questioner_loaded_bytes_peak": questioner_memory["loaded_peak"],
+            "questioner_loaded_bytes_average": questioner_memory["loaded_average"],
+            "questioner_ram_bytes_peak": questioner_memory["ram_peak"],
+            "questioner_ram_bytes_average": questioner_memory["ram_average"],
+            "questioner_vram_bytes_peak": questioner_memory["vram_peak"],
+            "questioner_vram_bytes_average": questioner_memory["vram_average"],
+            "answerer_loaded_bytes_peak": answerer_memory["loaded_peak"],
+            "answerer_loaded_bytes_average": answerer_memory["loaded_average"],
+            "answerer_ram_bytes_peak": answerer_memory["ram_peak"],
+            "answerer_ram_bytes_average": answerer_memory["ram_average"],
+            "answerer_vram_bytes_peak": answerer_memory["vram_peak"],
+            "answerer_vram_bytes_average": answerer_memory["vram_average"],
             "ram_bytes_delta": memory_delta,
             "vram_bytes_delta": vram_delta,
         }
+
+    @staticmethod
+    def _model_memory(adapter: ModelAdapter) -> dict[str, int | None] | None:
+        memory_usage = getattr(adapter, "memory_usage", None)
+        if not callable(memory_usage):
+            return None
+        usage = memory_usage()
+        if not isinstance(usage, dict):
+            return None
+        return {
+            key: value
+            if isinstance(value, int)
+            else None
+            for key, value in usage.items()
+            if key in {"loaded_bytes", "ram_bytes", "vram_bytes"}
+        }
+
+    @staticmethod
+    def _memory_summary(
+        turns: tuple[Turn, ...], role_field: str
+    ) -> dict[str, int | float | None]:
+        def values(field: str) -> list[int]:
+            return [
+                getattr(turn, role_field)[field]
+                for turn in turns
+                if getattr(turn, role_field) is not None
+                and isinstance(getattr(turn, role_field).get(field), int)
+            ]
+
+        summary: dict[str, int | float | None] = {}
+        for field in ("loaded_bytes", "ram_bytes", "vram_bytes"):
+            field_values = values(field)
+            metric_name = field.removesuffix("_bytes")
+            summary[f"{metric_name}_peak"] = max(field_values) if field_values else None
+            summary[f"{metric_name}_average"] = (
+                sum(field_values) / len(field_values) if field_values else None
+            )
+        return summary
 
     @staticmethod
     def _question_prompt(

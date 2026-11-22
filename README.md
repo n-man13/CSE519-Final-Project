@@ -41,6 +41,16 @@ for the count in the terminal:
   --games 10
 ```
 
+To use separate models for the two roles:
+
+```bash
+.venv/bin/python -m twenty_questions.cli \
+  --questioner-model llama3.2 \
+  --answerer-model vanta-research/apollo-astralis-4b \
+  --keep-alive 10m \
+  --games 10
+```
+
 Each game randomly selects a word from the starter vocabulary. To use one
 deterministic word for every game, add `--secret-word penguin`. All transcripts
 and aggregate metrics are saved to `results/games.json` by default; use
@@ -54,7 +64,14 @@ across the batch:
 - answer variation: normalized entropy of yes/no answers
 - answerer truthfulness: correctness against curated vocabulary facts
 - question humanness: deterministic clarity, format, length, and repetition heuristics
-- computational efficiency: per-turn/total latency and available process RAM delta
+- computational efficiency: per-turn/total latency and host process RAM delta
+- per-role Ollama memory: loaded, RAM, and VRAM peak/average snapshots for the
+  questioner and answerer
+
+Per-turn entries contain `questioner_memory` and `answerer_memory` objects.
+Each object reports Ollama `loaded_bytes`, estimated CPU `ram_bytes`
+(`size - size_vram`), and reported `vram_bytes`. `null` means Ollama memory
+inventory was unavailable; zeroes mean the model was not observed as loaded.
 
 Unavailable hardware measurements, such as VRAM when the host does not expose
 it, are recorded as `null` rather than estimated.

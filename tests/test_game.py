@@ -157,3 +157,31 @@ def test_game_records_research_metrics():
     assert result.metrics["question_quality_score"] > 0.0
     assert result.metrics["answer_truthfulness_score"] == 1.0
     assert result.metrics["total_latency_seconds"] >= 0.0
+
+
+def test_game_records_separate_role_memory_snapshots():
+    class MemoryModel(FakeModel):
+        def memory_usage(self):
+            if self.name == "questioner":
+                return {
+                    "loaded_bytes": 500,
+                    "ram_bytes": 200,
+                    "vram_bytes": 300,
+                }
+            return {
+                "loaded_bytes": 700,
+                "ram_bytes": 100,
+                "vram_bytes": 600,
+            }
+
+    questioner = MemoryModel(["QUESTION: Is it an animal?"], "questioner")
+    answerer = MemoryModel(["yes"], "answerer")
+
+    result = TwentyQuestionsGame(max_questions=1).play(
+        "penguin", questioner, answerer
+    )
+
+    assert result.turns[0].questioner_memory["vram_bytes"] == 300
+    assert result.turns[0].answerer_memory["ram_bytes"] == 100
+    assert result.metrics["questioner_vram_bytes_peak"] == 300
+    assert result.metrics["answerer_ram_bytes_peak"] == 100

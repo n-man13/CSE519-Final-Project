@@ -1,0 +1,452 @@
+{
+  "games_requested": 1,
+  "games_played": 1,
+  "games": [
+    {
+      "secret_word": "penguin",
+      "questioner_model": "llama3.2",
+      "answerer_model": "vanta-research/apollo-astralis-4b",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Is the thing you're thinking of a living thing?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Is the thing you're thinking of a living thing?",
+          "response_latency_seconds": 5.928460100000052,
+          "answer_latency_seconds": 10.638193377999983,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Is the living thing a mammal?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is the living thing a mammal?",
+          "response_latency_seconds": 0.6814778499999647,
+          "answer_latency_seconds": 6.199584823000009,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Does the living thing have four legs?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Does the living thing have four legs?",
+          "response_latency_seconds": 0.3959123440000667,
+          "answer_latency_seconds": 3.407021197000063,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Can the living thing fly?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Can the living thing fly?",
+          "response_latency_seconds": 0.33574789800002236,
+          "answer_latency_seconds": 1.9649855659999957,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Is the living thing typically found on land?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Is the living thing typically found on land?",
+          "response_latency_seconds": 0.3909911819999934,
+          "answer_latency_seconds": 2.704023733000099,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Does the living thing have a backbone?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Does the living thing have a backbone?",
+          "response_latency_seconds": 0.3825498940000216,
+          "answer_latency_seconds": 4.6155864580000525,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Does the living thing have tentacles?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Does the living thing have tentacles?",
+          "response_latency_seconds": 0.39838596500010226,
+          "answer_latency_seconds": 1.889480338999988,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Does the living thing have scales?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "Does the living thing have scales?",
+          "response_latency_seconds": 0.33401390100004846,
+          "answer_latency_seconds": 2.0668181979999645,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Is the living thing a type of plant?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is the living thing a type of plant?",
+          "response_latency_seconds": 0.40681005500005085,
+          "answer_latency_seconds": 6.700366821999978,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Does the living thing typically live in water?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "Does the living thing typically live in water?",
+          "response_latency_seconds": 0.37799186199993073,
+          "answer_latency_seconds": 7.90535816299996,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Does the living thing have gills?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "Does the living thing have gills?",
+          "response_latency_seconds": 0.36449873499998375,
+          "answer_latency_seconds": 3.065437265000014,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Does the living thing produce seeds?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "Does the living thing produce seeds?",
+          "response_latency_seconds": 0.34826123000004827,
+          "answer_latency_seconds": 6.105322934000014,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Does the living thing typically live in saltwater?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "Does the living thing typically live in saltwater?",
+          "response_latency_seconds": 0.41318190999993476,
+          "answer_latency_seconds": 14.488979631999996,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Is the living thing a type of fish?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is the living thing a type of fish?",
+          "response_latency_seconds": 0.4505391029999828,
+          "answer_latency_seconds": 2.0063886439999123,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Does the living thing have a backbone made of cartilage?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "Does the living thing have a backbone made of cartilage?",
+          "response_latency_seconds": 0.4850322629999937,
+          "answer_latency_seconds": 5.5669158730000845,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Does the living thing produce venom?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "Does the living thing produce venom?",
+          "response_latency_seconds": 0.3776030700000774,
+          "answer_latency_seconds": 2.223731275000091,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Does the living thing typically live in saltwater and have a backbone?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "Does the living thing typically live in saltwater and have a backbone?",
+          "response_latency_seconds": 0.5202274249999164,
+          "answer_latency_seconds": 11.877101351999954,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Does the living thing produce spores?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "Does the living thing produce spores?",
+          "response_latency_seconds": 0.4268926190000002,
+          "answer_latency_seconds": 4.6406659680000075,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "GUESS: Squid",
+          "answer": "no",
+          "guess": "Squid",
+          "raw_response": "GUESS: Squid",
+          "response_latency_seconds": 0.38805695799999285,
+          "answer_latency_seconds": 1.634789167000008,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "GUESS: Octopus",
+          "answer": "no",
+          "guess": "Octopus",
+          "raw_response": "GUESS: Octopus",
+          "response_latency_seconds": 0.38922434900007374,
+          "answer_latency_seconds": 4.030585580999968,
+          "questioner_memory": {
+            "loaded_bytes": 2750261248,
+            "ram_bytes": 0,
+            "vram_bytes": 2750261248
+          },
+          "answerer_memory": {
+            "loaded_bytes": 3517133952,
+            "ram_bytes": 0,
+            "vram_bytes": 3517133952
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.8812908992306927,
+        "answer_yes_count": 6,
+        "answer_no_count": 14,
+        "question_humanness_score": 0.915,
+        "question_quality_score": null,
+        "answer_truthfulness_score": null,
+        "total_latency_seconds": 117.5271950810004,
+        "host_ram_bytes_delta": 2304,
+        "host_vram_bytes_delta": 6190792704,
+        "questioner_loaded_bytes_peak": 2750261248,
+        "questioner_loaded_bytes_average": 2750261248.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 2750261248,
+        "questioner_vram_bytes_average": 2750261248.0,
+        "answerer_loaded_bytes_peak": 3517133952,
+        "answerer_loaded_bytes_average": 3517133952.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 3517133952,
+        "answerer_vram_bytes_average": 3517133952.0,
+        "ram_bytes_delta": 2304,
+        "vram_bytes_delta": 6190792704
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "win_rate": 0.0,
+    "games_won": 0,
+    "average_questions_used": 20.0,
+    "average_guess_score": 0.0,
+    "questions_used": 20,
+    "average_answer_variation_entropy": 0.8812908992306927,
+    "answer_yes_count": 6,
+    "answer_no_count": 14,
+    "average_question_humanness_score": 0.915,
+    "average_question_quality_score": null,
+    "average_answer_truthfulness_score": null,
+    "average_total_latency_seconds": 117.5271950810004,
+    "average_host_ram_bytes_delta": 2304.0,
+    "average_host_vram_bytes_delta": 6190792704.0,
+    "average_questioner_loaded_bytes_peak": 2750261248.0,
+    "average_questioner_loaded_bytes_average": 2750261248.0,
+    "average_questioner_ram_bytes_peak": 0.0,
+    "average_questioner_ram_bytes_average": 0.0,
+    "average_questioner_vram_bytes_peak": 2750261248.0,
+    "average_questioner_vram_bytes_average": 2750261248.0,
+    "average_answerer_loaded_bytes_peak": 3517133952.0,
+    "average_answerer_loaded_bytes_average": 3517133952.0,
+    "average_answerer_ram_bytes_peak": 0.0,
+    "average_answerer_ram_bytes_average": 0.0,
+    "average_answerer_vram_bytes_peak": 3517133952.0,
+    "average_answerer_vram_bytes_average": 3517133952.0,
+    "average_ram_bytes_delta": 2304.0,
+    "average_vram_bytes_delta": 6190792704.0
+  }
+}

@@ -44,6 +44,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run local 20 Questions games.")
     parser.add_argument("--model", default="llama3.2", help="Ollama model name.")
     parser.add_argument(
+        "--questioner-model",
+        help="Ollama model used to ask questions. Defaults to --model.",
+    )
+    parser.add_argument(
+        "--answerer-model",
+        help="Ollama model used to answer questions. Defaults to --model.",
+    )
+    parser.add_argument(
+        "--keep-alive",
+        default="5m",
+        help="Ollama keep-alive duration for loaded models (default: 5m).",
+    )
+    parser.add_argument(
         "--games",
         type=int,
         help="Number of games to play. If omitted, prompt in the terminal.",
@@ -65,11 +78,26 @@ def main() -> None:
     if games < 1:
         parser.error("game count must be a positive integer")
 
-    model = OllamaModel(model=args.model, name=args.model)
+    questioner_name = args.questioner_model or args.model
+    answerer_name = args.answerer_model or args.model
+    questioner = OllamaModel(
+        model=questioner_name,
+        name=questioner_name,
+        keep_alive=args.keep_alive,
+    )
+    answerer = OllamaModel(
+        model=answerer_name,
+        name=answerer_name,
+        keep_alive=args.keep_alive,
+    )
+    for adapter in (questioner, answerer):
+        validate_model = getattr(adapter, "validate_model", None)
+        if callable(validate_model):
+            validate_model()
     results = []
     for game_number in range(1, games + 1):
         secret_word = args.secret_word or random.choice(STARTER_WORDS)["word"]
-        result = TwentyQuestionsGame().play(secret_word, model, model)
+        result = TwentyQuestionsGame().play(secret_word, questioner, answerer)
         results.append(result)
         outcome = "won" if result.won else "lost"
         print(
