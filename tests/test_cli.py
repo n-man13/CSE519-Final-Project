@@ -140,6 +140,8 @@ def test_cli_runs_seeded_games_for_every_ordered_model_pair(
             "model-b",
             "--games",
             "2",
+            "--secret-word",
+            "penguin",
             "--seed",
             "519",
             "--output",
@@ -168,3 +170,92 @@ def test_cli_runs_seeded_games_for_every_ordered_model_pair(
         for pair in payload["pairs"]
     ]
     assert all(sequence == word_sequences[0] for sequence in word_sequences)
+    assert payload["status"] == "completed"
+    assert payload["games_completed"] == 8
+
+
+def test_cli_resumes_from_last_game_checkpoint(monkeypatch, tmp_path):
+    class FailingModel:
+        def __init__(self, model, name, keep_alive="5m"):
+            self.name = name
+            self.calls = 0
+
+        def complete(self, prompt):
+            self.calls += 1
+            if self.name == "model-a" and self.calls == 2:
+                raise RuntimeError("inference interrupted")
+            return "GUESS: penguin"
+
+    output = tmp_path / "pairings.json"
+    failing_models = []
+
+    def failing_factory(model, name, keep_alive="5m"):
+        instance = FailingModel(model, name, keep_alive)
+        failing_models.append(instance)
+        return instance
+
+    monkeypatch.setattr(cli, "OllamaModel", failing_factory)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "twenty_questions.cli",
+            "--models",
+            "model-a",
+            "model-b",
+            "--games",
+            "2",
+            "--secret-word",
+            "penguin",
+            "--seed",
+            "519",
+            "--output",
+            str(output),
+        ],
+    )
+    with pytest.raises(RuntimeError, match="inference interrupted"):
+        cli.main()
+
+    partial = json.loads(output.read_text(encoding="utf-8"))
+    assert partial["status"] == "running"
+    assert partial["games_completed"] == 1
+    assert partial["in_progress_pair"]["games_played"] == 1
+
+    successful_models = []
+
+    class SuccessfulModel:
+        def __init__(self, model, name, keep_alive="5m"):
+            self.name = name
+            self.calls = 0
+            successful_models.append(self)
+
+        def complete(self, prompt):
+            self.calls += 1
+            return "GUESS: penguin"
+
+    monkeypatch.setattr(cli, "OllamaModel", SuccessfulModel)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "twenty_questions.cli",
+            "--models",
+            "model-a",
+            "model-b",
+            "--games",
+            "2",
+            "--secret-word",
+            "penguin",
+            "--seed",
+            "519",
+            "--output",
+            str(output),
+            "--resume",
+        ],
+    )
+    cli.main()
+
+    completed = json.loads(output.read_text(encoding="utf-8"))
+    assert completed["status"] == "completed"
+    assert completed["pairs_completed"] == 4
+    assert completed["games_completed"] == 8
+    assert all(pair["games_played"] == 2 for pair in completed["pairs"])
+    assert sum(model.calls for model in successful_models) == 7
