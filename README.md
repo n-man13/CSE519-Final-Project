@@ -45,7 +45,7 @@ To use separate models for the two roles:
 
 ```bash
 .venv/bin/python -m twenty_questions.cli \
-  --questioner-model llama3.2 \
+  --questioner-model Thox-ai/thoxhuman-chat-8b \
   --answerer-model vanta-research/apollo-astralis-4b \
   --keep-alive 10m \
   --games 10
@@ -55,6 +55,24 @@ Each game randomly selects a word from the starter vocabulary. To use one
 deterministic word for every game, add `--secret-word penguin`. All transcripts
 and aggregate metrics are saved to `results/games.json` by default; use
 `--output` to choose another path.
+
+To run every ordered questioner/answerer pairing in a model set (including
+self-play), use `--models`. In this mode, `--games` is the number of games per
+pair. For example, this produces 16 pairs and 160 games; `--seed` makes the
+same sequence of secret words recur for every pair:
+
+```bash
+.venv/bin/python -m twenty_questions.cli \
+  --models llama3.2 vanta-research/apollo-astralis-4b \
+    Thox-ai/thoxhuman-chat-8b huihui_ai/qwen3.5-abliterated:4B \
+  --games 10 \
+  --seed 519 \
+  --output results/pairwise-10.json
+```
+
+Increase `--games` to `100` to run 100 games for every pair using the same
+command. Matrix output is written to `results/model-pairings.json` by default
+and includes per-pair transcripts and aggregate metrics.
 
 The JSON includes these auditable metrics for each game and averages/counts
 across the batch:

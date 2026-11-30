@@ -113,3 +113,58 @@ def test_cli_uses_separate_questioner_and_answerer_models(monkeypatch, tmp_path)
     payload = json.loads(output.read_text(encoding="utf-8"))
     assert payload["games"][0]["questioner_model"] == "llama3.2"
     assert payload["games"][0]["answerer_model"] == "qwen2.5:7b"
+
+
+def test_cli_runs_seeded_games_for_every_ordered_model_pair(
+    monkeypatch, tmp_path
+):
+    class PairingFakeModel:
+        def __init__(self, model, name, keep_alive="5m"):
+            self.name = name
+
+        def complete(self, prompt):
+            if "Answer this question with only" in prompt:
+                return "yes"
+            if "final guess" in prompt:
+                return "GUESS: penguin"
+            return "QUESTION: Is it an animal?"
+
+    monkeypatch.setattr(cli, "OllamaModel", PairingFakeModel)
+    output = tmp_path / "pairings.json"
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "twenty_questions.cli",
+            "--models",
+            "model-a",
+            "model-b",
+            "--games",
+            "2",
+            "--seed",
+            "519",
+            "--output",
+            str(output),
+        ],
+    )
+
+    cli.main()
+
+    payload = json.loads(output.read_text(encoding="utf-8"))
+    assert payload["pairs_requested"] == 4
+    assert payload["pairs_completed"] == 4
+    assert payload["games_per_pair"] == 2
+    assert [
+        (pair["questioner_model"], pair["answerer_model"])
+        for pair in payload["pairs"]
+    ] == [
+        ("model-a", "model-a"),
+        ("model-a", "model-b"),
+        ("model-b", "model-a"),
+        ("model-b", "model-b"),
+    ]
+    assert all(pair["games_played"] == 2 for pair in payload["pairs"])
+    word_sequences = [
+        [game["secret_word"] for game in pair["games"]]
+        for pair in payload["pairs"]
+    ]
+    assert all(sequence == word_sequences[0] for sequence in word_sequences)
