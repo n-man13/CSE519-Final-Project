@@ -114,6 +114,12 @@ def main() -> None:
         help="Ollama keep-alive duration for loaded models (default: 5m).",
     )
     parser.add_argument(
+        "--request-timeout",
+        type=int,
+        default=600,
+        help="Maximum wait for each Ollama inference in seconds (default: 600).",
+    )
+    parser.add_argument(
         "--games",
         type=int,
         help="Number of games to play. If omitted, prompt in the terminal.",
@@ -146,6 +152,8 @@ def main() -> None:
             raise AssertionError from error
     if games < 1:
         parser.error("game count must be a positive integer")
+    if args.request_timeout < 1:
+        parser.error("request timeout must be a positive number of seconds")
 
     if args.models and (args.questioner_model or args.answerer_model):
         parser.error("--models cannot be combined with role-specific model options")
@@ -171,6 +179,7 @@ def main() -> None:
                 model=model_name,
                 name=model_name,
                 keep_alive=args.keep_alive,
+                request_timeout_seconds=args.request_timeout,
             )
             validate_model = getattr(adapter, "validate_model", None)
             if callable(validate_model):
@@ -376,11 +385,13 @@ def main() -> None:
         model=questioner_name,
         name=questioner_name,
         keep_alive=args.keep_alive,
+        request_timeout_seconds=args.request_timeout,
     )
     answerer = OllamaModel(
         model=answerer_name,
         name=answerer_name,
         keep_alive=args.keep_alive,
+        request_timeout_seconds=args.request_timeout,
     )
     for adapter in (questioner, answerer):
         validate_model = getattr(adapter, "validate_model", None)

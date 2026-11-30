@@ -88,6 +88,7 @@ class OllamaModel:
     endpoint: str = "http://localhost:11434/api/generate"
     name: str = "ollama"
     keep_alive: str | int = "5m"
+    request_timeout_seconds: int = 600
 
     def complete(self, prompt: str) -> str:
         payload = json.dumps(
@@ -105,7 +106,9 @@ class OllamaModel:
             method="POST",
         )
         try:
-            with request.urlopen(http_request, timeout=120) as response:
+            with request.urlopen(
+                http_request, timeout=self.request_timeout_seconds
+            ) as response:
                 body = json.loads(response.read().decode("utf-8"))
         except HTTPError as error:
             if error.code == 404:

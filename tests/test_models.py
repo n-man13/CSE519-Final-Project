@@ -135,3 +135,21 @@ def test_ollama_complete_explains_missing_model(monkeypatch):
         assert "ollama pull qwen2.5:7b" in str(error)
     else:
         raise AssertionError("404 response should explain that the model is missing")
+
+
+def test_ollama_complete_uses_configured_request_timeout(monkeypatch):
+    observed = {}
+
+    def complete(http_request, timeout):
+        observed["timeout"] = timeout
+        return FakeResponse({"response": "yes"})
+
+    monkeypatch.setattr(models.request, "urlopen", complete)
+
+    result = models.OllamaModel(
+        model="llama3.2",
+        request_timeout_seconds=37,
+    ).complete("hello")
+
+    assert result == "yes"
+    assert observed["timeout"] == 37

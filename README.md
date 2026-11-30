@@ -76,7 +76,8 @@ and includes per-pair transcripts and aggregate metrics. Matrix files are
 atomically checkpointed after each game; if a run is interrupted, repeat the
 same command with `--resume` and the same `--output` path to continue it. A
 checkpoint records its status and completed-game count so partial results are
-distinguishable from a completed experiment.
+distinguishable from a completed experiment. Individual Ollama requests time
+out after 600 seconds by default; adjust `--request-timeout` for slower models.
 
 The JSON includes these auditable metrics for each game and averages/counts
 across the batch:
