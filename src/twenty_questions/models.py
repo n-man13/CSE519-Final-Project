@@ -6,10 +6,12 @@ import json
 import shutil
 import sys
 import subprocess
+import time
 from dataclasses import dataclass
+from http.client import RemoteDisconnected
 from typing import Protocol
 from urllib import request
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 
 def process_memory_bytes() -> int | None:
@@ -91,6 +93,8 @@ class OllamaModel:
     request_timeout_seconds: int = 600
     max_response_tokens: int = 128
     disable_thinking: bool = False
+    retry_attempts: int = 3
+    retry_backoff_seconds: float = 2.0
 
     def complete(self, prompt: str) -> str:
         request_payload = {
@@ -109,25 +113,47 @@ class OllamaModel:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        try:
-            with request.urlopen(
-                http_request, timeout=self.request_timeout_seconds
-            ) as response:
-                body = json.loads(response.read().decode("utf-8"))
-        except HTTPError as error:
-            if error.code == 404:
+        for attempt in range(self.retry_attempts + 1):
+            try:
+                with request.urlopen(
+                    http_request, timeout=self.request_timeout_seconds
+                ) as response:
+                    body = json.loads(response.read().decode("utf-8"))
+                break
+            except HTTPError as error:
+                if error.code == 404:
+                    raise RuntimeError(
+                        f"Ollama model {self.model!r} was not found. "
+                        f"Install it with 'ollama pull {self.model}'."
+                    ) from error
+                retryable = error.code == 429 or 500 <= error.code < 600
+                detail = f"HTTP {error.code}: {error.reason}"
+                if not retryable:
+                    raise RuntimeError(
+                        f"Could not query Ollama at {self.endpoint}: {detail}"
+                    ) from error
+                last_error = error
+            except (
+                URLError,
+                TimeoutError,
+                RemoteDisconnected,
+                ConnectionError,
+                OSError,
+            ) as error:
+                detail = str(error)
+                last_error = error
+            except (json.JSONDecodeError, UnicodeDecodeError) as error:
                 raise RuntimeError(
-                    f"Ollama model {self.model!r} was not found. "
-                    f"Install it with 'ollama pull {self.model}'."
+                    f"Ollama at {self.endpoint} returned invalid JSON: {error}"
                 ) from error
-            raise RuntimeError(
-                f"Could not query Ollama at {self.endpoint}: HTTP "
-                f"{error.code}: {error.reason}"
-            ) from error
-        except Exception as error:
-            raise RuntimeError(
-                f"Could not query Ollama at {self.endpoint}: {error}"
-            ) from error
+
+            if attempt == self.retry_attempts:
+                raise RuntimeError(
+                    f"Could not query Ollama at {self.endpoint} after "
+                    f"{attempt + 1} attempt(s): {detail}. Check that Ollama is "
+                    "running and reachable from this machine."
+                ) from last_error
+            time.sleep(self.retry_backoff_seconds * (attempt + 1))
 
         result = body.get("response")
         if not isinstance(result, str) or not result.strip():

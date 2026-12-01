@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -455,4 +456,13 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (RuntimeError, ValueError, OSError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        print(
+            "For a --models run, completed games remain in the checkpoint; "
+            "rerun with the same options and --resume.",
+            file=sys.stderr,
+        )
+        raise SystemExit(1) from None
