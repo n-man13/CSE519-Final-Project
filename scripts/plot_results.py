@@ -1,0 +1,348 @@
+"""Create comparison plots from one or more 20 Questions experiment JSON files."""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import json
+import math
+from pathlib import Path
+import re
+import statistics
+import sys
+import textwrap
+from typing import Any
+
+
+@dataclass(frozen=True)
+class Experiment:
+    name: str
+    status: str
+    models: tuple[str, ...]
+    games: tuple[dict[str, Any], ...]
+
+
+def _validate_game(game: Any, source: Path) -> dict[str, Any]:
+    if not isinstance(game, dict):
+        raise ValueError(f"{source}: each game must be a JSON object.")
+    for key in ("questioner_model", "answerer_model", "won", "turns"):
+        if key not in game:
+            raise ValueError(f"{source}: game is missing required field {key!r}.")
+    if not isinstance(game["questioner_model"], str):
+        raise ValueError(f"{source}: game questioner_model must be a string.")
+    if not isinstance(game["answerer_model"], str):
+        raise ValueError(f"{source}: game answerer_model must be a string.")
+    if not isinstance(game["won"], bool):
+        raise ValueError(f"{source}: game won must be true or false.")
+    if not isinstance(game["turns"], list):
+        raise ValueError(f"{source}: game turns must be a list.")
+    if not all(isinstance(turn, dict) for turn in game["turns"]):
+        raise ValueError(f"{source}: each turn must be a JSON object.")
+    return game
+
+
+def load_experiment(path: Path) -> Experiment:
+    """Load a matrix checkpoint, a batch result, or a single-game result."""
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"Could not read JSON experiment {path}: {error}") from error
+    if not isinstance(payload, dict):
+        raise ValueError(f"{path}: the JSON root must be an object.")
+
+    raw_games: list[Any] = []
+    model_names = payload.get("models")
+    if "pairs" in payload:
+        pairs = payload["pairs"]
+        if not isinstance(pairs, list):
+            raise ValueError(f"{path}: pairs must be a list.")
+        for pair in pairs:
+            if not isinstance(pair, dict) or not isinstance(pair.get("games"), list):
+                raise ValueError(f"{path}: each pair must contain a games list.")
+            raw_games.extend(pair["games"])
+        active_pair = payload.get("in_progress_pair")
+        if active_pair is not None:
+            if not isinstance(active_pair, dict) or not isinstance(
+                active_pair.get("games"), list
+            ):
+                raise ValueError(f"{path}: in_progress_pair must contain a games list.")
+            raw_games.extend(active_pair["games"])
+    elif "games" in payload:
+        if not isinstance(payload["games"], list):
+            raise ValueError(f"{path}: games must be a list.")
+        raw_games = payload["games"]
+    elif "turns" in payload:
+        raw_games = [payload]
+    else:
+        raise ValueError(
+            f"{path}: expected a matrix, batch, or single-game result JSON."
+        )
+
+    games = tuple(_validate_game(game, path) for game in raw_games)
+    if not games:
+        raise ValueError(f"{path}: no completed games were found to plot.")
+
+    discovered_models = sorted(
+        {
+            model
+            for game in games
+            for model in (game["questioner_model"], game["answerer_model"])
+        }
+    )
+    if not isinstance(model_names, list) or not all(
+        isinstance(model, str) for model in model_names
+    ):
+        model_names = discovered_models
+    else:
+        model_names = list(dict.fromkeys([*model_names, *discovered_models]))
+
+    return Experiment(
+        name=path.stem,
+        status=str(payload.get("status", "available")),
+        models=tuple(model_names),
+        games=games,
+    )
+
+
+def _filename_component(value: str) -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "_", value).strip("._")
+    return cleaned or "experiment"
+
+
+def _pyplot():
+    try:
+        import matplotlib
+
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError as error:
+        raise RuntimeError(
+            "Plotting requires matplotlib. Install it with "
+            '`python -m pip install -e ".[plots]".'
+        ) from error
+    return plt
+
+
+def _pairwise_win_rates(
+    experiment: Experiment,
+) -> tuple[list[list[float]], list[list[int]]]:
+    rates: list[list[float]] = []
+    counts: list[list[int]] = []
+    for questioner in experiment.models:
+        rate_row = []
+        count_row = []
+        for answerer in experiment.models:
+            matching_games = [
+                game
+                for game in experiment.games
+                if game["questioner_model"] == questioner
+                and game["answerer_model"] == answerer
+            ]
+            count = len(matching_games)
+            count_row.append(count)
+            rate_row.append(
+                sum(game["won"] for game in matching_games) / count
+                if count
+                else math.nan
+            )
+        rates.append(rate_row)
+        counts.append(count_row)
+    return rates, counts
+
+
+def _plot_win_rate_heatmap(experiment: Experiment, destination: Path) -> None:
+    plt = _pyplot()
+    rates, counts = _pairwise_win_rates(experiment)
+    side = max(6.5, len(experiment.models) * 1.65)
+    fig, axis = plt.subplots(figsize=(side, max(5.5, len(experiment.models) * 1.25)))
+    image = axis.imshow(rates, vmin=0, vmax=1, cmap="YlGnBu")
+
+    labels = [textwrap.fill(model, width=20) for model in experiment.models]
+    axis.set_xticks(range(len(labels)), labels=labels, rotation=35, ha="right")
+    axis.set_yticks(range(len(labels)), labels=labels)
+    axis.set_xlabel("Answerer model")
+    axis.set_ylabel("Questioner model")
+    axis.set_title(
+        f"Questioner win rate by pairing\n"
+        f"{experiment.name} — {experiment.status}, {len(experiment.games)} games"
+    )
+    for row, rate_row in enumerate(rates):
+        for column, rate in enumerate(rate_row):
+            count = counts[row][column]
+            annotation = f"{rate:.0%}\n(n={count})" if count else "no games"
+            color = "white" if not math.isnan(rate) and rate >= 0.6 else "black"
+            axis.text(column, row, annotation, ha="center", va="center", color=color)
+    fig.colorbar(image, ax=axis, label="Questioner win rate")
+    fig.tight_layout()
+    fig.savefig(destination, dpi=160)
+    plt.close(fig)
+
+
+def _latency_samples(
+    experiment: Experiment,
+) -> tuple[dict[str, list[float]], dict[str, list[float]]]:
+    questioner: dict[str, list[float]] = {model: [] for model in experiment.models}
+    answerer: dict[str, list[float]] = {model: [] for model in experiment.models}
+    for game in experiment.games:
+        for turn in game["turns"]:
+            q_latency = turn.get("response_latency_seconds")
+            a_latency = turn.get("answer_latency_seconds")
+            if isinstance(q_latency, (int, float)) and not isinstance(q_latency, bool):
+                questioner[game["questioner_model"]].append(float(q_latency))
+            if isinstance(a_latency, (int, float)) and not isinstance(a_latency, bool):
+                answerer[game["answerer_model"]].append(float(a_latency))
+    return questioner, answerer
+
+
+def _plot_latency(experiment: Experiment, destination: Path) -> None:
+    plt = _pyplot()
+    questioner, answerer = _latency_samples(experiment)
+    positions = list(range(len(experiment.models)))
+    width = 0.38
+    fig, axis = plt.subplots(figsize=(max(8, len(experiment.models) * 2.2), 5.5))
+    q_medians = [
+        statistics.median(questioner[model]) if questioner[model] else math.nan
+        for model in experiment.models
+    ]
+    a_medians = [
+        statistics.median(answerer[model]) if answerer[model] else math.nan
+        for model in experiment.models
+    ]
+    axis.bar(
+        [position - width / 2 for position in positions],
+        q_medians,
+        width,
+        label="Question generation",
+    )
+    axis.bar(
+        [position + width / 2 for position in positions],
+        a_medians,
+        width,
+        label="Answer generation",
+    )
+    labels = [textwrap.fill(model, width=18) for model in experiment.models]
+    axis.set_xticks(positions, labels=labels, rotation=25, ha="right")
+    axis.set_ylabel("Median response latency (seconds)")
+    axis.set_title(
+        f"Response latency by role\n{experiment.name} — {len(experiment.games)} games"
+    )
+    axis.legend()
+    axis.grid(axis="y", alpha=0.25)
+    axis.text(
+        0.99,
+        0.99,
+        "Answer latency includes retries when recorded.",
+        transform=axis.transAxes,
+        ha="right",
+        va="top",
+        fontsize=8,
+    )
+    fig.tight_layout()
+    fig.savefig(destination, dpi=160)
+    plt.close(fig)
+
+
+def _questioner_win_rates(experiment: Experiment) -> dict[str, float]:
+    rates = {}
+    for model in experiment.models:
+        games = [
+            game
+            for game in experiment.games
+            if game["questioner_model"] == model
+        ]
+        if games:
+            rates[model] = sum(game["won"] for game in games) / len(games)
+    return rates
+
+
+def _plot_multi_experiment_comparison(
+    experiments: list[Experiment], destination: Path
+) -> None:
+    plt = _pyplot()
+    models = list(dict.fromkeys(model for item in experiments for model in item.models))
+    positions = list(range(len(experiments)))
+    width = 0.8 / max(len(models), 1)
+    fig, axis = plt.subplots(figsize=(max(9, len(experiments) * 1.6), 5.5))
+
+    for model_index, model in enumerate(models):
+        values = []
+        x_positions = []
+        for experiment_index, experiment in enumerate(experiments):
+            rate = _questioner_win_rates(experiment).get(model)
+            if rate is not None:
+                values.append(rate)
+                x_positions.append(
+                    experiment_index - 0.4 + width / 2 + model_index * width
+                )
+        if values:
+            axis.bar(x_positions, values, width, label=textwrap.shorten(model, 28))
+
+    axis.set_xticks(
+        positions,
+        labels=[
+            textwrap.fill(
+                f"{item.name}\n(n={len(item.games)}, {item.status})", width=22
+            )
+            for item in experiments
+        ],
+    )
+    axis.set_ylim(0, 1)
+    axis.set_ylabel("Questioner win rate")
+    axis.set_title("Questioner win rates across input files")
+    axis.legend(title="Questioner model", bbox_to_anchor=(1.02, 1), loc="upper left")
+    axis.grid(axis="y", alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(destination, dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+
+def create_plots(inputs: list[Path], output_dir: Path) -> list[Path]:
+    experiments = [load_experiment(path) for path in inputs]
+    output_dir.mkdir(parents=True, exist_ok=True)
+    created = []
+    for index, experiment in enumerate(experiments, start=1):
+        prefix = f"{index:02d}_{_filename_component(experiment.name)}"
+        heatmap_path = output_dir / f"{prefix}_win_rates.png"
+        latency_path = output_dir / f"{prefix}_latency.png"
+        _plot_win_rate_heatmap(experiment, heatmap_path)
+        _plot_latency(experiment, latency_path)
+        created.extend((heatmap_path, latency_path))
+
+    if len(experiments) > 1:
+        comparison_path = output_dir / "questioner_win_rate_comparison.png"
+        _plot_multi_experiment_comparison(experiments, comparison_path)
+        created.append(comparison_path)
+    return created
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Plot questioner win rates and response latency from one or more "
+            "20 Questions result JSON files."
+        )
+    )
+    parser.add_argument(
+        "inputs",
+        nargs="+",
+        type=Path,
+        help="One or more matrix, batch, or single-game result JSON files.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("plots"),
+        help="Directory for PNG plots (default: plots).",
+    )
+    args = parser.parse_args(argv)
+    try:
+        created = create_plots(args.inputs, args.output_dir)
+    except (OSError, ValueError, RuntimeError) as error:
+        parser.error(str(error))
+    for path in created:
+        print(path)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -107,19 +107,27 @@ class OllamaModel:
         if self.disable_thinking:
             request_payload["think"] = False
         payload = json.dumps(request_payload).encode("utf-8")
-        http_request = request.Request(
-            self.endpoint,
-            data=payload,
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
+        result = None
         for attempt in range(self.retry_attempts + 1):
+            http_request = request.Request(
+                self.endpoint,
+                data=payload,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
             try:
                 with request.urlopen(
                     http_request, timeout=self.request_timeout_seconds
                 ) as response:
                     body = json.loads(response.read().decode("utf-8"))
-                break
+                result = body.get("response")
+                if isinstance(result, str) and result.strip():
+                    break
+                detail = "Ollama returned no usable text response"
+                last_error = RuntimeError(detail)
+                if not self.disable_thinking:
+                    request_payload["think"] = False
+                    payload = json.dumps(request_payload).encode("utf-8")
             except HTTPError as error:
                 if error.code == 404:
                     raise RuntimeError(
@@ -155,9 +163,11 @@ class OllamaModel:
                 ) from last_error
             time.sleep(self.retry_backoff_seconds * (attempt + 1))
 
-        result = body.get("response")
         if not isinstance(result, str) or not result.strip():
-            raise RuntimeError("Ollama returned no usable text response.")
+            raise RuntimeError(
+                f"Could not query Ollama at {self.endpoint} after "
+                f"{self.retry_attempts + 1} attempt(s): {detail}."
+            ) from last_error
         return result.strip()
 
     def validate_model(self) -> None:

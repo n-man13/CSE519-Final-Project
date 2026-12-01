@@ -108,10 +108,35 @@ The game strips common `<think>...</think>` reasoning blocks before parsing
 model answers. If an answer is still not clearly `yes` or `no`, it automatically
 re-prompts the answerer with a strict one-word format before failing explicitly.
 
+## Plot experiment results
+
+Install the optional plotting dependency:
+
+```bash
+python -m pip install -e ".[plots]"
+```
+
+Generate a win-rate heatmap and response-latency chart for each result file.
+When multiple files are supplied, a questioner win-rate comparison chart is
+also created:
+
+```bash
+python scripts/plot_results.py \
+  results/wsl-pairwise-4models-10-seed519-nothink512.json \
+  results/100games.json \
+  --output-dir plots
+```
+
+The script accepts pairwise matrix/checkpoint JSON, batch JSON, and individual
+game JSON. It plots games already present in an incomplete checkpoint and
+labels the plots with that checkpoint's status and completed-game count.
+Answer-generation latency reflects retries when present in the input data.
+
 ## Project layout
 
 ```text
 src/twenty_questions/  Game engine, model adapter, vocabulary, and CLI
+scripts/                Result visualization utilities
 tests/                  Unit tests
 results/                Generated game transcripts
 PROJECT_PROPOSAL.md     Research proposal and references
