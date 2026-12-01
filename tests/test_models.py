@@ -142,6 +142,7 @@ def test_ollama_complete_uses_configured_request_timeout(monkeypatch):
 
     def complete(http_request, timeout):
         observed["timeout"] = timeout
+        observed["payload"] = json.loads(http_request.data.decode("utf-8"))
         return FakeResponse({"response": "yes"})
 
     monkeypatch.setattr(models.request, "urlopen", complete)
@@ -149,7 +150,11 @@ def test_ollama_complete_uses_configured_request_timeout(monkeypatch):
     result = models.OllamaModel(
         model="llama3.2",
         request_timeout_seconds=37,
+        max_response_tokens=64,
+        disable_thinking=True,
     ).complete("hello")
 
     assert result == "yes"
     assert observed["timeout"] == 37
+    assert observed["payload"]["options"]["num_predict"] == 64
+    assert observed["payload"]["think"] is False

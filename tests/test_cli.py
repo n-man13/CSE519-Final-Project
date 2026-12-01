@@ -22,7 +22,7 @@ def test_cli_runs_requested_number_of_games_with_random_words(
     monkeypatch.setattr(
         cli,
         "OllamaModel",
-        lambda model, name, keep_alive="5m", request_timeout_seconds=600: FakeModel(),
+        lambda model, name, keep_alive="5m", request_timeout_seconds=600, max_response_tokens=128, disable_thinking=False: FakeModel(),
     )
     output = tmp_path / "games.json"
 
@@ -44,7 +44,7 @@ def test_cli_prompts_when_game_count_is_missing(monkeypatch, tmp_path):
     monkeypatch.setattr(
         cli,
         "OllamaModel",
-        lambda model, name, keep_alive="5m", request_timeout_seconds=600: FakeModel(),
+        lambda model, name, keep_alive="5m", request_timeout_seconds=600, max_response_tokens=128, disable_thinking=False: FakeModel(),
     )
     monkeypatch.setattr("builtins.input", lambda prompt: "1")
     output = tmp_path / "games.json"
@@ -73,12 +73,20 @@ def test_cli_uses_separate_questioner_and_answerer_models(monkeypatch, tmp_path)
 
     class SeparateFakeModel:
         def __init__(
-            self, model, name, keep_alive="5m", request_timeout_seconds=600
+            self,
+            model,
+            name,
+            keep_alive="5m",
+            request_timeout_seconds=600,
+            max_response_tokens=128,
+            disable_thinking=False,
         ):
             self.model = model
             self.name = name
             self.keep_alive = keep_alive
             self.request_timeout_seconds = request_timeout_seconds
+            self.max_response_tokens = max_response_tokens
+            self.disable_thinking = disable_thinking
             created.append(self)
 
         def complete(self, prompt):
@@ -98,6 +106,9 @@ def test_cli_uses_separate_questioner_and_answerer_models(monkeypatch, tmp_path)
             "qwen2.5:7b",
             "--keep-alive",
             "10m",
+            "--max-response-tokens",
+            "64",
+            "--disable-thinking",
             "--secret-word",
             "penguin",
             "--games",
@@ -110,11 +121,17 @@ def test_cli_uses_separate_questioner_and_answerer_models(monkeypatch, tmp_path)
     cli.main()
 
     assert [
-        (model.model, model.keep_alive, model.request_timeout_seconds)
+        (
+            model.model,
+            model.keep_alive,
+            model.request_timeout_seconds,
+            model.max_response_tokens,
+            model.disable_thinking,
+        )
         for model in created
     ] == [
-        ("llama3.2", "10m", 600),
-        ("qwen2.5:7b", "10m", 600),
+        ("llama3.2", "10m", 600, 64, True),
+        ("qwen2.5:7b", "10m", 600, 64, True),
     ]
     payload = json.loads(output.read_text(encoding="utf-8"))
     assert payload["games"][0]["questioner_model"] == "llama3.2"
@@ -126,7 +143,13 @@ def test_cli_runs_seeded_games_for_every_ordered_model_pair(
 ):
     class PairingFakeModel:
         def __init__(
-            self, model, name, keep_alive="5m", request_timeout_seconds=600
+            self,
+            model,
+            name,
+            keep_alive="5m",
+            request_timeout_seconds=600,
+            max_response_tokens=128,
+            disable_thinking=False,
         ):
             self.name = name
 
@@ -180,12 +203,20 @@ def test_cli_runs_seeded_games_for_every_ordered_model_pair(
     assert all(sequence == word_sequences[0] for sequence in word_sequences)
     assert payload["status"] == "completed"
     assert payload["games_completed"] == 8
+    assert payload["max_response_tokens"] == 128
+    assert payload["disable_thinking"] is False
 
 
 def test_cli_resumes_from_last_game_checkpoint(monkeypatch, tmp_path):
     class FailingModel:
         def __init__(
-            self, model, name, keep_alive="5m", request_timeout_seconds=600
+            self,
+            model,
+            name,
+            keep_alive="5m",
+            request_timeout_seconds=600,
+            max_response_tokens=128,
+            disable_thinking=False,
         ):
             self.name = name
             self.calls = 0
@@ -200,7 +231,12 @@ def test_cli_resumes_from_last_game_checkpoint(monkeypatch, tmp_path):
     failing_models = []
 
     def failing_factory(
-        model, name, keep_alive="5m", request_timeout_seconds=600
+        model,
+        name,
+        keep_alive="5m",
+        request_timeout_seconds=600,
+        max_response_tokens=128,
+        disable_thinking=False,
     ):
         instance = FailingModel(model, name, keep_alive)
         failing_models.append(instance)
@@ -236,7 +272,13 @@ def test_cli_resumes_from_last_game_checkpoint(monkeypatch, tmp_path):
 
     class SuccessfulModel:
         def __init__(
-            self, model, name, keep_alive="5m", request_timeout_seconds=600
+            self,
+            model,
+            name,
+            keep_alive="5m",
+            request_timeout_seconds=600,
+            max_response_tokens=128,
+            disable_thinking=False,
         ):
             self.name = name
             self.calls = 0

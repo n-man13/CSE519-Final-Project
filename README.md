@@ -78,6 +78,11 @@ same command with `--resume` and the same `--output` path to continue it. A
 checkpoint records its status and completed-game count so partial results are
 distinguishable from a completed experiment. Individual Ollama requests time
 out after 600 seconds by default; adjust `--request-timeout` for slower models.
+Responses are capped at 128 generated tokens by default (`--max-response-tokens`)
+to prevent unbounded reasoning output and keep the sweep practical. Pass
+`--disable-thinking` to disable extended thinking on Ollama models that support
+it; both settings are recorded in each matrix checkpoint and must match when
+resuming.
 
 The JSON includes these auditable metrics for each game and averages/counts
 across the batch:

@@ -89,16 +89,20 @@ class OllamaModel:
     name: str = "ollama"
     keep_alive: str | int = "5m"
     request_timeout_seconds: int = 600
+    max_response_tokens: int = 128
+    disable_thinking: bool = False
 
     def complete(self, prompt: str) -> str:
-        payload = json.dumps(
-            {
-                "model": self.model,
-                "prompt": prompt,
-                "stream": False,
-                "keep_alive": self.keep_alive,
-            }
-        ).encode("utf-8")
+        request_payload = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": False,
+            "keep_alive": self.keep_alive,
+            "options": {"num_predict": self.max_response_tokens},
+        }
+        if self.disable_thinking:
+            request_payload["think"] = False
+        payload = json.dumps(request_payload).encode("utf-8")
         http_request = request.Request(
             self.endpoint,
             data=payload,
