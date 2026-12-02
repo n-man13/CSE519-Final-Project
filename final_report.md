@@ -195,7 +195,7 @@ to the regular-sized models that can run on our own hardware by using Colab or
 another server. We could also try an API model to compare how open-source and
 proprietary models tackle this game.
 
-Project code: [n-man13/CSE519-Final-Project](https://github.com/n-man13/CSE519-Final-Project)
+Project code: [CSE519-Final-Project](https://github.com/n-man13/CSE519-Final-Project)
 
 ## Experimental Setup and Results
 
