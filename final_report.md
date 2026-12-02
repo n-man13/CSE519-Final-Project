@@ -84,16 +84,6 @@ characteristics:
 
 #### Candidate Models
 
-- **DeepSeek R1 0528:** DeepSeek is a powerful model for reasoning and
-  inference tasks. It performs well on several benchmarks, most notably the
-  GPQA Diamond benchmark, which means it is good with facts in major sciences
-  (physics, biology, and chemistry). We believe this might give it an edge in
-  20 Questions, especially for games that involve scientific facts to deduce
-  the answer.
-- **Kimi K2:** Although originally meant for coding tasks, Kimi K2 is good at
-  conversations and step-by-step logical reasoning. We thought it would be
-  interesting to see how its thinking style works for 20 Questions, even
-  though it is optimized for programming tasks.
 - **Xwin-LM:** Xwin-LM is based on Llama 2 and is optimized for emulating
   human-like conversations. It performed well on several benchmarks, even
   exceeding GPT-4 in the AlpacaEval benchmark, which evaluated models for
