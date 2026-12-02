@@ -1,6 +1,6 @@
 # CSE-519 Final Project Report
 
-## Project Proposal
+## Final Report
 
 ### Abstract
 
