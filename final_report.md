@@ -219,6 +219,8 @@ combination.
 | Thox 8B | 0% | 0% | 0% | 0% |
 | Qwen Abliterated 4B | 0% | 0% | 0% | 0% |
 
+![Questioner winrate](plots/win_rates.png)
+
 ## Conclusion
 Under our current experimental setup, all of the tested models experienced difficulty solving the five-word version of 20 Questions, with most games reaching the maximum limit of 20 turns without successfully identifying the hidden word. Among the four models evaluated, Llama 3.2 demonstrated the strongest overall performance as a questioner. However, its success varied depending on which model was serving as the answerer, suggesting that the interaction between different models played an important role in determining the outcome of each game. In the larger set of experiments, Apollo appeared to be the most favorable pairing for Llama 3.2, indicating that certain model combinations may be more effective than others when working through a question-and-answer task. Another important observation was that successful guesses were often associated with specific hidden words. This suggests that the difficulty of the target word itself may have influenced the results, rather than performance being determined entirely by the capabilities of the models.
 
