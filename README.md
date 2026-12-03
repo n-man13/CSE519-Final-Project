@@ -116,9 +116,10 @@ Install the optional plotting dependency:
 python -m pip install -e ".[plots]"
 ```
 
-Generate a win-rate heatmap and response-latency chart for each result file.
-When multiple files are supplied, a questioner win-rate comparison chart is
-also created:
+Generate a win-rate heatmap, response-latency chart, and (when role-specific
+memory data is present) a loaded-memory versus win-rate chart for each result
+file. When multiple files are supplied, a questioner win-rate comparison chart
+is also created:
 
 ```bash
 python scripts/plot_results.py \
@@ -131,6 +132,10 @@ The script accepts pairwise matrix/checkpoint JSON, batch JSON, and individual
 game JSON. It plots games already present in an incomplete checkpoint and
 labels the plots with that checkpoint's status and completed-game count.
 Answer-generation latency reflects retries when present in the input data.
+The memory plot uses a model-level scatter chart: questioner win rate is shown
+separately from answerer hold rate (the fraction of games where the questioner
+did not guess correctly). It uses the median per-game peak loaded bytes for
+each role and labels each point with its win count and available game count.
 
 ## Project layout
 

@@ -242,6 +242,142 @@ def _plot_latency(experiment: Experiment, destination: Path) -> None:
     plt.close(fig)
 
 
+def _role_memory_outcomes(
+    experiment: Experiment,
+) -> tuple[
+    dict[str, tuple[float, int, int]],
+    dict[str, tuple[float, int, int]],
+]:
+    questioner_data: dict[str, list[tuple[float, bool]]] = {
+        model: [] for model in experiment.models
+    }
+    answerer_data: dict[str, list[tuple[float, bool]]] = {
+        model: [] for model in experiment.models
+    }
+    for game in experiment.games:
+        metrics = game.get("metrics", {})
+        for role, memory_field, destination in (
+            ("questioner", "questioner_loaded_bytes_peak", questioner_data),
+            ("answerer", "answerer_loaded_bytes_peak", answerer_data),
+        ):
+            memory = metrics.get(memory_field) if isinstance(metrics, dict) else None
+            if (
+                not isinstance(memory, (int, float))
+                or isinstance(memory, bool)
+                or memory <= 0
+            ):
+                turn_values = [
+                    turn.get(f"{role}_memory", {}).get("loaded_bytes")
+                    for turn in game["turns"]
+                    if isinstance(turn.get(f"{role}_memory"), dict)
+                ]
+                memory = max(
+                    (
+                        value
+                        for value in turn_values
+                        if isinstance(value, (int, float))
+                        and not isinstance(value, bool)
+                    ),
+                    default=None,
+                )
+            if (
+                not isinstance(memory, (int, float))
+                or isinstance(memory, bool)
+                or memory <= 0
+            ):
+                continue
+            model = game[f"{role}_model"]
+            role_outcome = game["won"] if role == "questioner" else not game["won"]
+            destination.setdefault(model, []).append((float(memory), role_outcome))
+
+    def summarize(
+        values_by_model: dict[str, list[tuple[float, bool]]],
+    ) -> dict[str, tuple[float, int, int]]:
+        return {
+            model: (
+                statistics.median(memory for memory, _ in values),
+                len(values),
+                sum(outcome for _, outcome in values),
+            )
+            for model, values in values_by_model.items()
+            if values
+        }
+
+    return summarize(questioner_data), summarize(answerer_data)
+
+
+def _short_model_name(model: str) -> str:
+    lowered = model.casefold()
+    if "llama3.2" in lowered:
+        return "Llama 3.2"
+    if "apollo-astralis-4b" in lowered:
+        return "Apollo 4B"
+    if "thoxhuman-chat-8b" in lowered:
+        return "Thox 8B"
+    if "qwen3.5-abliterated" in lowered:
+        return "Qwen Ablit. 4B"
+    return textwrap.shorten(model, width=22, placeholder="...")
+
+
+def _plot_memory_vs_win_rate(experiment: Experiment, destination: Path) -> bool:
+    questioner, answerer = _role_memory_outcomes(experiment)
+    if not questioner and not answerer:
+        return False
+
+    plt = _pyplot()
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), sharey=True)
+    panels = (
+        (axes[0], questioner, "Questioner win rate"),
+        (axes[1], answerer, "Answerer hold rate"),
+    )
+    offsets_by_panel = (
+        ((8, 8), (8, 8), (-8, 28), (-8, 8)),
+        ((8, -25), (8, 8), (-8, -25), (-8, 8)),
+    )
+    for panel_index, (axis, outcomes, title) in enumerate(panels):
+        for model in experiment.models:
+            summary = outcomes.get(model)
+            if summary is None:
+                continue
+            memory_bytes, games_played, wins = summary
+            rate = wins / games_played
+            axis.scatter(memory_bytes / 1e9, rate, s=60, zorder=2)
+            offset = offsets_by_panel[panel_index][
+                experiment.models.index(model) % len(offsets_by_panel[panel_index])
+            ]
+            axis.annotate(
+                f"{_short_model_name(model)}\n{wins}/{games_played}",
+                (memory_bytes / 1e9, rate),
+                xytext=offset,
+                textcoords="offset points",
+                ha="left" if offset[0] > 0 else "right",
+                fontsize=8,
+                bbox={"facecolor": "white", "alpha": 0.75, "edgecolor": "none"},
+            )
+        axis.set_title(title)
+        axis.set_xlabel("Median peak loaded memory (GB)")
+        axis.set_ylim(-0.05, 1.08)
+        axis.set_xlim(left=0)
+        axis.grid(alpha=0.25)
+    axes[0].set_ylabel("Rate")
+    fig.suptitle(
+        f"Loaded memory versus game outcomes\n"
+        f"{experiment.name} — {experiment.status}, {len(experiment.games)} games"
+    )
+    fig.text(
+        0.5,
+        0.01,
+        "Each point is a model in that role; labels show successful games / games with memory data. "
+        "Answerer hold rate means the questioner did not guess the word.",
+        ha="center",
+        fontsize=8,
+    )
+    fig.tight_layout(rect=(0, 0.06, 1, 0.92))
+    fig.savefig(destination, dpi=160)
+    plt.close(fig)
+    return True
+
+
 def _questioner_win_rates(experiment: Experiment) -> dict[str, float]:
     rates = {}
     for model in experiment.models:
@@ -307,6 +443,9 @@ def create_plots(inputs: list[Path], output_dir: Path) -> list[Path]:
         _plot_win_rate_heatmap(experiment, heatmap_path)
         _plot_latency(experiment, latency_path)
         created.extend((heatmap_path, latency_path))
+        memory_path = output_dir / f"{prefix}_memory_vs_win_rate.png"
+        if _plot_memory_vs_win_rate(experiment, memory_path):
+            created.append(memory_path)
 
     if len(experiments) > 1:
         comparison_path = output_dir / "questioner_win_rate_comparison.png"

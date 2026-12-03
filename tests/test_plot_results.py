@@ -66,3 +66,25 @@ def test_creates_per_file_and_cross_file_plots(tmp_path):
     assert len(created) == 5
     assert all(path.is_file() and path.stat().st_size > 0 for path in created)
     assert (output_dir / "questioner_win_rate_comparison.png").is_file()
+
+
+def test_creates_role_specific_memory_and_win_rate_plot(tmp_path):
+    results = tmp_path / "memory.json"
+    games = [
+        {
+            **_game("model-a", "model-b", won=won),
+            "metrics": {
+                "questioner_loaded_bytes_peak": 2_000_000_000,
+                "answerer_loaded_bytes_peak": 3_000_000_000,
+            },
+        }
+        for won in (True, False, False)
+    ]
+    results.write_text(json.dumps({"games": games}), encoding="utf-8")
+
+    created = create_plots([results], tmp_path / "plots")
+
+    memory_plot = tmp_path / "plots" / "01_memory_memory_vs_win_rate.png"
+    assert memory_plot in created
+    assert memory_plot.is_file()
+    assert memory_plot.stat().st_size > 0
