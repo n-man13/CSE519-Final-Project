@@ -207,6 +207,15 @@ combination.
 
 ![Questioner winrate](plots/win_rates.png)
 
+### Model Parameters and Loaded Memory
+
+The scatter plot compares each model's parameter count, reported in its Ollama
+metadata, with its median peak loaded memory across questioner and answerer
+roles. The measured memory includes runtime overhead and can differ from the
+model's parameter count alone.
+
+![Model parameters compared with loaded memory](plots/01_wsl-pairwise-4models-10-seed519-nothink512_parameters_vs_loaded_memory.png)
+
 ### Future Work
 
 There are several ways we could expand on this project in the future. One thing

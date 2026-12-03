@@ -14,6 +14,14 @@ import textwrap
 from typing import Any
 
 
+PARAMETER_COUNTS_B = {
+    "llama3.2": 3.2,
+    "vanta-research/apollo-astralis-4b": 4.0,
+    "thox-ai/thoxhuman-chat-8b": 8.2,
+    "huihui_ai/qwen3.5-abliterated:4b": 4.5,
+}
+
+
 @dataclass(frozen=True)
 class Experiment:
     name: str
@@ -314,6 +322,60 @@ def _short_model_name(model: str) -> str:
     return textwrap.shorten(model, width=22, placeholder="...")
 
 
+def _plot_parameters_vs_loaded_bytes(
+    experiment: Experiment, destination: Path
+) -> bool:
+    model_data: dict[str, list[float]] = {model: [] for model in experiment.models}
+    for game in experiment.games:
+        metrics = game.get("metrics", {})
+        for role in ("questioner", "answerer"):
+            loaded_bytes = (
+                metrics.get(f"{role}_loaded_bytes_peak")
+                if isinstance(metrics, dict)
+                else None
+            )
+            if (
+                isinstance(loaded_bytes, (int, float))
+                and not isinstance(loaded_bytes, bool)
+                and loaded_bytes > 0
+            ):
+                model_data[game[f"{role}_model"]].append(float(loaded_bytes))
+
+    points = []
+    for model, values in model_data.items():
+        parameter_count = PARAMETER_COUNTS_B.get(model.casefold())
+        if parameter_count is not None and values:
+            points.append((model, parameter_count, statistics.median(values)))
+    if len(points) < 2:
+        return False
+
+    plt = _pyplot()
+    fig, axis = plt.subplots(figsize=(8, 5.5))
+    max_parameters = max(parameter_count for _, parameter_count, _ in points)
+    max_memory_gb = max(loaded_bytes / 1e9 for _, _, loaded_bytes in points)
+    for model, parameter_count, loaded_bytes in points:
+        memory_gb = loaded_bytes / 1e9
+        axis.scatter(parameter_count, memory_gb, s=70, zorder=2)
+        axis.annotate(
+            f"{_short_model_name(model)}\n{parameter_count:g}B params",
+            (parameter_count, memory_gb),
+            xytext=(-8, 7) if parameter_count == max_parameters else (7, 7),
+            textcoords="offset points",
+            ha="right" if parameter_count == max_parameters else "left",
+            fontsize=9,
+        )
+    axis.set_xlabel("Model parameter count (billions)")
+    axis.set_ylabel("Median peak loaded memory (GB, both roles)")
+    axis.set_xlim(left=0, right=max_parameters + 0.8)
+    axis.set_ylim(bottom=0, top=max_memory_gb + 0.8)
+    axis.set_title("Model Parameters vs. Loaded Memory")
+    axis.grid(alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(destination, dpi=160)
+    plt.close(fig)
+    return True
+
+
 def _plot_memory_vs_win_rate(experiment: Experiment, destination: Path) -> bool:
     questioner, answerer = _role_memory_outcomes(experiment)
     if not questioner and not answerer:
@@ -438,6 +500,9 @@ def create_plots(inputs: list[Path], output_dir: Path) -> list[Path]:
         memory_path = output_dir / f"{prefix}_memory_vs_win_rate.png"
         if _plot_memory_vs_win_rate(experiment, memory_path):
             created.append(memory_path)
+        parameter_memory_path = output_dir / f"{prefix}_parameters_vs_loaded_memory.png"
+        if _plot_parameters_vs_loaded_bytes(experiment, parameter_memory_path):
+            created.append(parameter_memory_path)
 
     if len(experiments) > 1:
         comparison_path = output_dir / "questioner_win_rate_comparison.png"

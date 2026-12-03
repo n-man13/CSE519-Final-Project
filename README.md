@@ -116,10 +116,11 @@ Install the optional plotting dependency:
 python -m pip install -e ".[plots]"
 ```
 
-Generate a win-rate heatmap, response-latency chart, and (when role-specific
-memory data is present) a loaded-memory versus win-rate chart for each result
-file. When multiple files are supplied, a questioner win-rate comparison chart
-is also created:
+Generate a win-rate heatmap, response-latency chart, loaded-memory versus
+win-rate chart, and (when at least two models have known parameter counts and
+loaded-memory readings) a parameter-count versus loaded-memory chart for each
+result file. When multiple files are supplied, a questioner win-rate
+comparison chart is also created:
 
 ```bash
 python scripts/plot_results.py \
@@ -136,6 +137,10 @@ The memory plot uses a model-level scatter chart: questioner win rate is shown
 separately from answerer hold rate (the fraction of games where the questioner
 did not guess correctly). It uses the median per-game peak loaded bytes for
 each role and labels each point with its win count and available game count.
+The parameter-count chart uses model parameter counts reported by Ollama for
+the four models in the pairwise experiment and the median per-game peak loaded
+bytes across both roles. It is a scatter plot to avoid implying a continuous
+trend from a small number of models.
 
 ## Project layout
 

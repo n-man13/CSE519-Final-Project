@@ -88,3 +88,39 @@ def test_creates_role_specific_memory_and_win_rate_plot(tmp_path):
     assert memory_plot in created
     assert memory_plot.is_file()
     assert memory_plot.stat().st_size > 0
+
+
+def test_creates_parameter_count_vs_loaded_memory_plot(tmp_path):
+    results = tmp_path / "pairwise.json"
+    games = []
+    for questioner, answerer in (
+        ("llama3.2", "vanta-research/apollo-astralis-4b"),
+        ("vanta-research/apollo-astralis-4b", "llama3.2"),
+    ):
+        games.append(
+            {
+                **_game(questioner, answerer),
+                "metrics": {
+                    "questioner_loaded_bytes_peak": 2_500_000_000,
+                    "answerer_loaded_bytes_peak": 3_500_000_000,
+                },
+            }
+        )
+    results.write_text(
+        json.dumps(
+            {
+                "models": ["llama3.2", "vanta-research/apollo-astralis-4b"],
+                "pairs": [{"games": games}],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    created = create_plots([results], tmp_path / "plots")
+
+    parameter_plot = (
+        tmp_path / "plots" / "01_pairwise_parameters_vs_loaded_memory.png"
+    )
+    assert parameter_plot in created
+    assert parameter_plot.is_file()
+    assert parameter_plot.stat().st_size > 0
