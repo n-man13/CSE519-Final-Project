@@ -193,6 +193,43 @@ We measured metrics such as win rate, average questions used, average guess
 score, yes count, and no count. We also measured RAM usage for the questioner
 and answerer.
 
+### Win rate and Truthfulness
+
+In order to investigate the effects of model parameter size on the models’ performance we looked into truthfulness and win rates. Truthfulness measures how truthful the answerer was when it comes to answering questions, as to not mislead the questioning model. 
+
+In the figure above, the truthfulness rate (shown as a percentage for better readability) runs on a scale of 0 to 100 percent, 0% being completely untruthful, and 100% being completely truthful.
+
+It seems that there is no direct relation between truthfulness and parameter size. With Gemma3 (1 Billion parameters) we start off with a truthfulness of about 59%, as we progress to Llama3.2 (2 Billion parameters), it decreases to around 52%, followed by and increase with Cipher (3.2 Billion parameters), though this was still less than Gemma3. With Apollo (4 Billion parameters) we see a substantial increase, with truthfulness reaching 69% followed by a significant fall to 51.7% with Thox Human (8 Billion parameters) . This fluctuation indicates that an increase in model size doesn’t translate to better truthfulness. It seems that it has more to do with how the model was trained. 
+
+Our win rates start off at 5% for 1 Billion parameters, then we go down to 1.7% for 2 Billion parameters, 2% for 3.2 Billion parameters, 12.5% for 4 Billion parameters and finally 7.5% for 8 billion parameters. Our win rates follow a similar trend to truthfulness. Although our win rates are quite low, they are enough to draw a confident conclusion.  
+
+As truthfulness impacts win rates, we wanted to investigate how significant the relationship between a model's truthfulness and the game’s win rate is. Naturally, we hypothesized that the more truthful a model is in answering the questions, the easier it is for the answering model to narrow its search down. This is clearly visible in the figure above. As the truthfulness increases or decreases, the win rate of the game increases or decreases respectively. This trend proves that this relationship is significant and truthfulness and a game’s win rate are positively correlated. The Pearson correlation coefficient between truthfulness and the game’s win rate is 0.689, (decently positive). 
+
+### Humanness and Question Quality
+
+How human a question posed by an LLM sounds and the quality of their question is something quite subjective and there are a variety of methods that can be used to measure these. We believe our definitions (stated earlier) do a fairly decent job and give us a fair sense of direction. Both metrics (Humanness rate and Question Quality rate) are on a scale of 0 to 100 percent, (displayed as a percentage) 0% being un-human / low question quality, and 100% being human / high question quality.
+
+The results indicate that neither humanness nor question quality are linked to parameter size. For humanness we start off at 79.5% with Gemma (for 1 Billion parameters) which increases to 88.9% with Llama (for 2 Billion parameters), however, after this, it dramatically decreases for Cipher, going down to 33.8%. With Apollo (4 Billion parameters), we see an increase (although still lower than Llama) to about 64%. For Thox (8 Billion parameters), we see a significant increase to 85%. 
+
+For question quality, we start off with 72.2% for 1 billion parameters, shooting up to 92.1% for 2 billion parameters, then reducing to 86% for 4 billion parameters and slightly increasing to 84.6% for 8 billion parameters.
+
+An important observation here is that question quality and humanness are independent of each other and none show a particular correlation with parameter size.
+
+Our expectation was for Thox to perform the best specially for humanness as it was specifically trained to sound more human and to emulate natural human speech, and it had 8 billion parameters (the highest of any of our models). However, Llama seemed to excel, not only in humanness, but even question quality. This goes to show that a more robust, well trained model with fewer parameters could outperform a bigger model (with more parameters) even if it was specifically trained to have a certain trait.
+
+Note: Cipher question quality data was not available because often RAM was limited, so, unfortunately, in order to successfully run the tests we sometimes had to emit certain metrics in order to keep the experiment running. We also felt that imputing this value would paint an inaccurate picture as with other models there was no clear trend with increasing parameter size or humanness.
+
+### Response Latency
+
+Our experiments also involved measuring latency for both questioning and answering. A general trend we observed was that questioning latency was always higher than answering latency. This is explainable, as for questioning, the model has to come up with an entire sentence and ensure that it conforms to the task and narrows its search down. This takes alot more computing power and CPU/GPU cycles resulting in a higher latency. On the other hand, answering simply involves coming up with a yes/no answer based on a known subject explaining lower latencies. A surprising outlier here was Llama3.2, which had a significantly higher answering latency relative to its questioning latency.
+
+One informed speculation that might explain this is that Llama is a more robust model that keeps the data for the entire game (along with computations it made) cached in memory, it goes through all of that data along with the question posed to determine its simple yes/no answer. Questioning however, depends more on the recent responses than the question which narrows down the next question to be asked. Also, with generative tasks like questioning, the model has more freedom and is less restricted to a specific set of responses, it just has to take its previous questions and their responses into account. 
+The latency results for Cipher were particularly interesting as the gap between its answering latency (0.08s) and questioning latency (8.8s) was particularly striking. It could be attributed to the model using little past cached data to determine its yes/no response.
+
+Apollo had the highest latencies for both questioning and answering. Which means that it was referring to old cache data more often, widening its context. This also explains its higher answering win rate (12.5%), the highest of all the models we tested. 
+
+In line with our expectations smaller models like Gemma3 (1 Billion Parameters) and Llama3.2 (2 Billion Parameters) had lower latencies compared to bigger models. Smaller models are faster since they take in less data (as an input), and thus carry out less computations. Some larger models were just a bit slower than smaller ones, which goes to show that parameter size isn’t a holistically accurate  determiner of latency. The complexity of the model and its training also impact this metric.
+
 ### Pairwise Win Rates
 
 The table shows the questioner win rate for each questioner/answerer
