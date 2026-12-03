@@ -250,18 +250,6 @@ and humanness. Our scoring methods gave us a way to compare the models, but
 they could not fully capture whether a question was actually useful or whether
 it sounded natural to a human player.
 
-For future work, we would like to expand the selection of hidden words and run
-more games with each model pairing. This would give us a larger set of results
-and make comparisons more reliable. We would also like to improve our scoring
-methods, especially for question quality and humanness, since simply checking
-the structure of a question does not necessarily tell us whether it is a good
-question. It would also be interesting to test additional models, including
-larger models and models accessed through APIs, to see how they compare with
-the smaller models we ran locally. Overall, our results show that getting an
-LLM to play 20 Questions effectively is not as simple as having it understand
-the rules. The model also needs to ask useful questions, interpret answers
-correctly, and work well with the model on the other side of the game.
-
 ## Report Tasks and Ownership
 
 The original markers indicate task ownership: `X` is assigned to your partner,
