@@ -195,6 +195,8 @@ and answerer.
 
 ### Win rate and Truthfulness
 
+![Win Rate and Truthfulness](plots/win_rate_and_truthfullness.png)
+
 In order to investigate the effects of model parameter size on the models’ performance we looked into truthfulness and win rates. Truthfulness measures how truthful the answerer was when it comes to answering questions, as to not mislead the questioning model. 
 
 In the figure above, the truthfulness rate (shown as a percentage for better readability) runs on a scale of 0 to 100 percent, 0% being completely untruthful, and 100% being completely truthful.
@@ -206,6 +208,8 @@ Our win rates start off at 5% for 1 Billion parameters, then we go down to 1.7% 
 As truthfulness impacts win rates, we wanted to investigate how significant the relationship between a model's truthfulness and the game’s win rate is. Naturally, we hypothesized that the more truthful a model is in answering the questions, the easier it is for the answering model to narrow its search down. This is clearly visible in the figure above. As the truthfulness increases or decreases, the win rate of the game increases or decreases respectively. This trend proves that this relationship is significant and truthfulness and a game’s win rate are positively correlated. The Pearson correlation coefficient between truthfulness and the game’s win rate is 0.689, (decently positive). 
 
 ### Humanness and Question Quality
+
+![Humanness and Quality](plots/humanness_question_quality.png)
 
 How human a question posed by an LLM sounds and the quality of their question is something quite subjective and there are a variety of methods that can be used to measure these. We believe our definitions (stated earlier) do a fairly decent job and give us a fair sense of direction. Both metrics (Humanness rate and Question Quality rate) are on a scale of 0 to 100 percent, (displayed as a percentage) 0% being un-human / low question quality, and 100% being human / high question quality.
 
@@ -220,6 +224,8 @@ Our expectation was for Thox to perform the best specially for humanness as it w
 Note: Cipher question quality data was not available because often RAM was limited, so, unfortunately, in order to successfully run the tests we sometimes had to emit certain metrics in order to keep the experiment running. We also felt that imputing this value would paint an inaccurate picture as with other models there was no clear trend with increasing parameter size or humanness.
 
 ### Response Latency
+
+![Response Latency](plots/response_latency_and_answer_latency.png)
 
 Our experiments also involved measuring latency for both questioning and answering. A general trend we observed was that questioning latency was always higher than answering latency. This is explainable, as for questioning, the model has to come up with an entire sentence and ensure that it conforms to the task and narrows its search down. This takes alot more computing power and CPU/GPU cycles resulting in a higher latency. On the other hand, answering simply involves coming up with a yes/no answer based on a known subject explaining lower latencies. A surprising outlier here was Llama3.2, which had a significantly higher answering latency relative to its questioning latency.
 
@@ -239,13 +245,6 @@ For some of the models we identified as fit for 20 questions, we came across som
 
 The table shows the questioner win rate for each questioner/answerer
 combination.
-
-| Questioner ↓ / Answerer → | Llama 3.2 | Apollo 4B | Thox 8B | Qwen Abliterated 4B |
-|---|---:|---:|---:|---:|
-| Llama 3.2 | 10% | 40% | 20% | 0% |
-| Apollo 4B | 0% | 10% | 10% | 0% |
-| Thox 8B | 0% | 0% | 0% | 0% |
-| Qwen Abliterated 4B | 0% | 0% | 0% | 0% |
 
 ![Questioner winrate](plots/win_rates.png)
 
