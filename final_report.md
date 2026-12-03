@@ -230,6 +230,11 @@ Apollo had the highest latencies for both questioning and answering. Which means
 
 In line with our expectations smaller models like Gemma3 (1 Billion Parameters) and Llama3.2 (2 Billion Parameters) had lower latencies compared to bigger models. Smaller models are faster since they take in less data (as an input), and thus carry out less computations. Some larger models were just a bit slower than smaller ones, which goes to show that parameter size isn’t a holistically accurate  determiner of latency. The complexity of the model and its training also impact this metric.
 
+### Models that Failed
+
+For some of the models we identified as fit for 20 questions, we came across some that didn’t respond well to the prompts in our experiments. Most notably, they did not respond with a Yes/No response regardless of how strict we made our initial prompt. We gave each model three attempts to correct its response, although these models were incapable of that. Billy, a more lightweight model would always include an explanation of why it gave its yes/no answer despite altering our prompt. Xwinlm would begin arguing that the questions posed by the questioning model were not good enough or contained irrelevant information. Spark displayed similar behaviour. A reason for this could be that Spark is more optimized for reasoning and logic, so it always outputs its reason along with its answer. We tried to run experiments with the Command-r model, however, its size (19 GB) was quite large and it was utilizing a substantially high amount of RAM. With our limited compute resources, it wasn't feasible to run experiments with it.
+
+
 ### Pairwise Win Rates
 
 The table shows the questioner win rate for each questioner/answerer
