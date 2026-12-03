@@ -222,11 +222,38 @@ combination.
 ![Questioner winrate](plots/win_rates.png)
 
 ## Conclusion
-Under our current experimental setup, all of the tested models experienced difficulty solving the five-word version of 20 Questions, with most games reaching the maximum limit of 20 turns without successfully identifying the hidden word. Among the four models evaluated, Llama 3.2 demonstrated the strongest overall performance as a questioner. However, its success varied depending on which model was serving as the answerer, suggesting that the interaction between different models played an important role in determining the outcome of each game. In the larger set of experiments, Apollo appeared to be the most favorable pairing for Llama 3.2, indicating that certain model combinations may be more effective than others when working through a question-and-answer task. Another important observation was that successful guesses were often associated with specific hidden words. This suggests that the difficulty of the target word itself may have influenced the results, rather than performance being determined entirely by the capabilities of the models.
+Our experiments showed that all of our models struggled with the 20 Questions game,
+with most games reaching the 20-question limit without correctly identifying
+the hidden word. Out of the models we tested, Llama 3.2 performed the best as a
+questioner, although its success depended heavily on which model it was playing
+against. Its best results came when paired with Apollo 4B, suggesting that some
+model combinations work better together than others. We also noticed that
+certain hidden words were guessed more successfully than others. This could
+mean that the difficulty of the word itself played a role in the results,
+rather than the outcome depending entirely on which models were being used.
 
-Although these findings provide some insight into how different language models approach the game of 20 Questions, they should be considered preliminary rather than definitive. Several limitations in the experimental design may have affected the overall results. For example, the relatively small vocabulary limited the variety of possible answers, while the low number of games played for certain model pairings made it difficult to determine whether observed differences in performance were consistent. Additionally, the measures used to evaluate humanness and truthfulness may not fully capture the quality of the models' questions or the accuracy of their responses. These limitations make it difficult to draw broader conclusions about how well the models would perform in more complex or varied versions of the game.
+There were several limitations to our experiments that may have affected the
+results. One of the biggest was the small selection of only five hidden words.
+With such a limited selection, it is difficult to tell whether the models would
+perform similarly with a wider range of objects, people, and concepts. The
+number of games played for each pairing was also relatively small, making it
+harder to determine whether the differences in win rates were significant or
+simply due to chance. Another limitation was how we measured question quality
+and humanness. Our scoring methods gave us a way to compare the models, but
+they could not fully capture whether a question was actually useful or whether
+it sounded natural to a human player.
 
-Future research could improve upon these experiments by incorporating a larger and more diverse set of hidden words, increasing the number of repeated games for each model pairing, and using more reliable evaluation methods. Testing a wider range of vocabulary would help determine whether certain types of words are consistently more difficult for language models to identify. Similarly, running more games would provide a stronger basis for comparing model performance and identifying meaningful differences between questioners and answerers. It would also be beneficial to develop more accurate measures of question quality, answer accuracy, and overall reasoning ability. By addressing these limitations, future experiments could provide a more complete understanding of how language models approach structured reasoning tasks, how effectively they communicate with one another, and which model combinations are most successful in collaborative problem-solving environments.
+For future work, we would like to expand the selection of hidden words and run
+more games with each model pairing. This would give us a larger set of results
+and make comparisons more reliable. We would also like to improve our scoring
+methods, especially for question quality and humanness, since simply checking
+the structure of a question does not necessarily tell us whether it is a good
+question. It would also be interesting to test additional models, including
+larger models and models accessed through APIs, to see how they compare with
+the smaller models we ran locally. Overall, our results show that getting an
+LLM to play 20 Questions effectively is not as simple as having it understand
+the rules. The model also needs to ask useful questions, interpret answers
+correctly, and work well with the model on the other side of the game.
 
 ## Report Tasks and Ownership
 
