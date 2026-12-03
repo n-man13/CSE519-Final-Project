@@ -216,7 +216,7 @@ model's parameter count alone.
 
 ![Model parameters compared with loaded memory](plots/01_wsl-pairwise-4models-10-seed519-nothink512_parameters_vs_loaded_memory.png)
 
-### Future Work
+## Future Work
 
 There are several ways we could expand on this project in the future. One thing
 we would like to do is increase the selection of subjects used in the games.
@@ -258,21 +258,6 @@ simply due to chance. Another limitation was how we measured question quality
 and humanness. Our scoring methods gave us a way to compare the models, but
 they could not fully capture whether a question was actually useful or whether
 it sounded natural to a human player.
-
-## Report Tasks and Ownership
-
-The original markers indicate task ownership: `X` is assigned to your partner,
-and `O` is assigned to you. No owner was marked for the conclusion.
-
-| Task | Owner |
-|---|---|
-| Line graph of increasing parameter count (in billions) versus win rate, humanness, question quality, and truthfulness | Partner (`X`) |
-| Matrix of all questioners versus all answerers | You (`O`) |
-| Bar chart of response and answer latency for each model | Partner (`X`) |
-| Line graph of increasing parameter count (in billions) versus loaded bytes (RAM or VRAM) | You (`O`) |
-| Reasons some models failed | Partner (`X`) |
-| Future work: limitations of the work and other possible directions | You (`O`) |
-| Conclusion | Unassigned |
 
 ## References
 
