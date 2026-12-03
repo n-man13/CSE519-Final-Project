@@ -209,11 +209,24 @@ combination.
 
 ### Future Work
 
-There are several ways we could expand on this project in the future. One thing we would like to do is increase the selection of subjects used in the games. We could also try having the answerer generate its own subject instead of relying on a list of pregenerated answers. This would make the games less predictable and allow for a wider variety of questions and topics.
+There are several ways we could expand on this project in the future. One thing
+we would like to do is increase the selection of subjects used in the games.
+We could also try having the answerer generate its own subject instead of
+relying on a list of pregenerated answers. This would make the games less
+predictable and allow for a wider variety of questions and topics.
 
-Another improvement would be to test more models, including larger and paid models, to see how they compare with the smaller models we ran locally. If we had more time, adding a human baseline would also be interesting. This would allow us to see how well the AI models perform compared to actual people playing 20 Questions.
+Another improvement would be to test more models, including larger and paid
+models, to see how they compare with the smaller models we ran locally. If we
+had more time, adding a human baseline would also be interesting. This would
+allow us to see how well the AI models perform compared to actual people
+playing 20 Questions.
 
-We could also experiment with additional evaluation metrics. For example, a question efficiency metric could measure how many possible topics are eliminated by each question and answer. This would help us determine which questions are actually useful for narrowing down the possible answers, rather than simply measuring whether a question sounds natural or follows the expected format.
+We could also experiment with additional evaluation metrics. For example, a
+question efficiency metric could measure how many possible topics are
+eliminated by each question and answer. This would help us determine which
+questions are actually useful for narrowing down the possible answers, rather
+than simply measuring whether a question sounds natural or follows the
+expected format.
 
 ## Conclusion
 Our experiments showed that all of our models struggled with the 20 Questions game,
