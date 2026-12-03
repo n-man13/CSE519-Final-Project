@@ -122,18 +122,12 @@ characteristics:
   like a real human in casual conversation. It occupies 4.1 GB of space and is
   relatively lightweight. We think its customization for conversational
   tasks will make it better at posing questions more naturally.
-
-We may also use historical question sets available for 20 Questions games and
-see how well each model performs with those legacy questions. This would give
-us a good benchmark for comparison.
-
-There was a *Twenty Questions* show that aired in 1949 on WOR-TV and NBC.
-Although not all episodes are available because some records were lost, we
-think it would be possible to use questions and topics from the show to create
-our own benchmark.
-
-- [Twenty Questions (TV series, 1949– )](https://www.imdb.com/title/tt0320997/)
-- [CLiPS 20Q dataset on Hugging Face](https://huggingface.co/datasets/clips/20Q/viewer/default/train)
+- **Gemma3:** A lightweight model built on google’s gemini model. It is great for summarization,
+  analysing texts, logical reasoning and answering questions. All of these qualities make it 
+  suitable for for 20 questions. 
+- **Qwen3-abliterated:** Qwen is a lightweight version of qwen3 created with abliteration. 
+  Although it specializes in a wide range of fields, we are curious how it would perform 
+  for 20 questions games.
 
 ### Evaluation Plan
 
@@ -304,8 +298,6 @@ it sounded natural to a human player.
 
 - Billy. (n.d.). *Billy*. Ollama; Billy. Retrieved November 11, 2026, from
   <https://ollama.com/billy/billy>
-- CLiPS. (n.d.). *20Q*. Hugging Face. Retrieved November 12, 2026, from
-  <https://huggingface.co/datasets/clips/20Q>
 - CohereLabs. (n.d.). *Hugging Face; CohereLabs*. Retrieved November 10, 2026,
   from <https://huggingface.co/CohereLabs/c4ai-command-r-v01>
 - DeepSeek-AI. (2025, May 29). *DeepSeek-R1-0528*. Hugging Face.
@@ -316,13 +308,15 @@ it sounded natural to a human player.
   <https://huggingface.co/moonshotai/Kimi-K2.6>
 - Ollama. (2025, March 5). *Cipher*. Ollama.
   <https://ollama.com/vatistasdim/Cipher>
+- Ollama. (2024). Ollama. 
+  <https://ollama.com/library/gemma3:1b>
+- Ollama. (n.d.). Qwen3-abliterated. Ollama. Retrieved December 3, 2026, 
+  <https://ollama.com/huihui_ai/qwen3-abliterated>
 - SparkLLM. (n.d.). *Spark-X2.5-4B*. Ollama; SparkLLM. Retrieved November 10,
   2026, from <https://ollama.com/SparkLLM/Spark-X2.5-4B>
 - Thox-ai. (n.d.). *Thoxhuman-chat-8b*. Ollama; Thox-ai. Retrieved
   November 11, 2026, from
   <https://ollama.com/Thox-ai/thoxhuman-chat-8b>
-- *Twenty Questions* (TV series, 1949– ). (n.d.). IMDb.
-  <https://www.imdb.com/title/tt0320997/>
 - Vanta Research. (n.d.). *Apollo Astralis 4B*. Ollama; Vanta Research.
   Retrieved November 11, 2026, from
   <https://ollama.com/vanta-research/apollo-astralis-4b>
