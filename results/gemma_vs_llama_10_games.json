@@ -1,0 +1,4196 @@
+{
+  "games_requested": 10,
+  "games_played": 10,
+  "games": [
+    {
+      "secret_word": "doctor",
+      "questioner_model": "gemma3:1b",
+      "answerer_model": "llama3.2",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Are you currently experiencing a sense of unease?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently experiencing a sense of unease?",
+          "response_latency_seconds": 63.798006400000304,
+          "answer_latency_seconds": 5.987570500001311,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Are you feeling joyful today?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling joyful today?",
+          "response_latency_seconds": 2.4270037999376655,
+          "answer_latency_seconds": 2.5519532999023795,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Do you enjoy listening to music?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you enjoy listening to music?",
+          "response_latency_seconds": 2.3572564001660794,
+          "answer_latency_seconds": 2.359255700139329,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Are you currently awake?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently awake?",
+          "response_latency_seconds": 2.5054256999865174,
+          "answer_latency_seconds": 2.3243441998492926,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Are you comfortable?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you comfortable?",
+          "response_latency_seconds": 2.4401845999527723,
+          "answer_latency_seconds": 2.3009828999638557,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Are you feeling tired?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling tired?",
+          "response_latency_seconds": 2.439657900016755,
+          "answer_latency_seconds": 2.4518747001420707,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Are you feeling hungry?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling hungry?",
+          "response_latency_seconds": 2.396342399995774,
+          "answer_latency_seconds": 2.28981010010466,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Are you thinking of the color blue?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you thinking of the color blue?",
+          "response_latency_seconds": 2.408668899908662,
+          "answer_latency_seconds": 2.338549999985844,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Are you currently in a social setting?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently in a social setting?",
+          "response_latency_seconds": 2.3807740001939237,
+          "answer_latency_seconds": 2.4597469000145793,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Are you currently wearing shoes?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently wearing shoes?",
+          "response_latency_seconds": 2.438016900094226,
+          "answer_latency_seconds": 2.436661799903959,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Are you currently experiencing a sense of happiness?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently experiencing a sense of happiness?",
+          "response_latency_seconds": 2.4801721000112593,
+          "answer_latency_seconds": 2.407912200083956,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Are you currently in bed?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently in bed?",
+          "response_latency_seconds": 2.439625599887222,
+          "answer_latency_seconds": 2.4328926000744104,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Are you feeling alone?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling alone?",
+          "response_latency_seconds": 2.4489192999899387,
+          "answer_latency_seconds": 2.279896799940616,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Are you currently eating?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently eating?",
+          "response_latency_seconds": 2.470962099963799,
+          "answer_latency_seconds": 2.4584013000130653,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Are you currently feeling sleepy?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently feeling sleepy?",
+          "response_latency_seconds": 2.435284399893135,
+          "answer_latency_seconds": 2.3305199998430908,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Are you currently reading?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently reading?",
+          "response_latency_seconds": 2.4217485999688506,
+          "answer_latency_seconds": 2.3662775999400765,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Are you currently holding a piece of paper?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently holding a piece of paper?",
+          "response_latency_seconds": 2.396599299972877,
+          "answer_latency_seconds": 2.448813599999994,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Are you currently experiencing a sense of excitement?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently experiencing a sense of excitement?",
+          "response_latency_seconds": 2.538161699892953,
+          "answer_latency_seconds": 2.449118300108239,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "LEMON",
+          "answer": "no",
+          "guess": "LEMON",
+          "raw_response": "LEMON",
+          "response_latency_seconds": 2.4231585999950767,
+          "answer_latency_seconds": 2.4561986001208425,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "LEMON",
+          "answer": "no",
+          "guess": "LEMON",
+          "raw_response": "LEMON",
+          "response_latency_seconds": 2.4440629000309855,
+          "answer_latency_seconds": 2.29288739990443,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.6098403047164004,
+        "answer_yes_count": 3,
+        "answer_no_count": 17,
+        "question_humanness_score": 0.82,
+        "question_quality_score": null,
+        "answer_truthfulness_score": null,
+        "total_latency_seconds": 161.51370009989478,
+        "host_ram_bytes_delta": null,
+        "host_vram_bytes_delta": 3655335936,
+        "questioner_loaded_bytes_peak": 879818178,
+        "questioner_loaded_bytes_average": 879818178.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 879818178,
+        "questioner_vram_bytes_average": 879818178.0,
+        "answerer_loaded_bytes_peak": 2561000078,
+        "answerer_loaded_bytes_average": 2561000078.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 2561000078,
+        "answerer_vram_bytes_average": 2561000078.0,
+        "ram_bytes_delta": null,
+        "vram_bytes_delta": 3655335936
+      }
+    },
+    {
+      "secret_word": "penguin",
+      "questioner_model": "gemma3:1b",
+      "answerer_model": "llama3.2",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Are you capable of understanding and responding to questions?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of understanding and responding to questions?",
+          "response_latency_seconds": 2.5008027001749724,
+          "answer_latency_seconds": 2.408793699927628,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Are you capable of generating creative text formats?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of generating creative text formats?",
+          "response_latency_seconds": 2.449965300038457,
+          "answer_latency_seconds": 2.4293430000543594,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Do you have a sense of humor?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you have a sense of humor?",
+          "response_latency_seconds": 2.456006199819967,
+          "answer_latency_seconds": 2.422842300031334,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Are you powered by electricity?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you powered by electricity?",
+          "response_latency_seconds": 2.417373599950224,
+          "answer_latency_seconds": 2.4693066000472754,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Are you capable of solving a logical puzzle?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of solving a logical puzzle?",
+          "response_latency_seconds": 2.4632778000086546,
+          "answer_latency_seconds": 2.415171100059524,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Are you able to translate a sentence from English to French?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you able to translate a sentence from English to French?",
+          "response_latency_seconds": 2.5134457999374717,
+          "answer_latency_seconds": 2.386495199985802,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Are you able to identify a specific animal?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you able to identify a specific animal?",
+          "response_latency_seconds": 2.4722506999969482,
+          "answer_latency_seconds": 2.4641212997958064,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Are you able to answer the question \u2018Is the sky blue\u2019?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you able to answer the question \u2018Is the sky blue\u2019?",
+          "response_latency_seconds": 2.5517070998903364,
+          "answer_latency_seconds": 2.340943400049582,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Is the sun a star?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is the sun a star?",
+          "response_latency_seconds": 2.4112495000008494,
+          "answer_latency_seconds": 2.4503377999644727,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Is the sky blue?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is the sky blue?",
+          "response_latency_seconds": 2.514824999962002,
+          "answer_latency_seconds": 2.3852802000474185,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Is the ground level?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is the ground level?",
+          "response_latency_seconds": 2.4512936000246555,
+          "answer_latency_seconds": 2.4350398001261055,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Is water wet?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Is water wet?",
+          "response_latency_seconds": 2.4597237999551,
+          "answer_latency_seconds": 2.453428499866277,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Are you capable of answering a simple question?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of answering a simple question?",
+          "response_latency_seconds": 2.489074300043285,
+          "answer_latency_seconds": 2.437509100185707,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Are you a computer program?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you a computer program?",
+          "response_latency_seconds": 2.4384421999566257,
+          "answer_latency_seconds": 2.4352581999264657,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Are you able to identify a specific animal?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you able to identify a specific animal?",
+          "response_latency_seconds": 2.7275452001485974,
+          "answer_latency_seconds": 2.37997950008139,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Are you able to tell the difference between a cat and a dog?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you able to tell the difference between a cat and a dog?",
+          "response_latency_seconds": 2.5183655000291765,
+          "answer_latency_seconds": 2.4719612000044435,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Are you capable of understanding and responding to questions?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of understanding and responding to questions?",
+          "response_latency_seconds": 2.24420960014686,
+          "answer_latency_seconds": 2.4059699999634176,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Are you capable of understanding and responding to questions?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of understanding and responding to questions?",
+          "response_latency_seconds": 2.4954085999634117,
+          "answer_latency_seconds": 2.3795431000180542,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "GUESS: blue",
+          "answer": "no",
+          "guess": "blue",
+          "raw_response": "GUESS: blue",
+          "response_latency_seconds": 2.5119688999839127,
+          "answer_latency_seconds": 2.4509626999497414,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "GUESS: blue",
+          "answer": "no",
+          "guess": "blue",
+          "raw_response": "GUESS: blue",
+          "response_latency_seconds": 2.454014599788934,
+          "answer_latency_seconds": 2.28161310008727,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.7219280948873623,
+        "answer_yes_count": 11,
+        "answer_no_count": 9,
+        "question_humanness_score": 0.8474999999999999,
+        "question_quality_score": 0.7219280948873623,
+        "answer_truthfulness_score": 1.0,
+        "total_latency_seconds": 97.84484979999252,
+        "host_ram_bytes_delta": null,
+        "host_vram_bytes_delta": 3145728,
+        "questioner_loaded_bytes_peak": 879818178,
+        "questioner_loaded_bytes_average": 879818178.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 879818178,
+        "questioner_vram_bytes_average": 879818178.0,
+        "answerer_loaded_bytes_peak": 2561000078,
+        "answerer_loaded_bytes_average": 2561000078.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 2561000078,
+        "answerer_vram_bytes_average": 2561000078.0,
+        "ram_bytes_delta": null,
+        "vram_bytes_delta": 3145728
+      }
+    },
+    {
+      "secret_word": "penguin",
+      "questioner_model": "gemma3:1b",
+      "answerer_model": "llama3.2",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Are you holding a pencil?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you holding a pencil?",
+          "response_latency_seconds": 2.2126208001282066,
+          "answer_latency_seconds": 2.3495048999320716,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Are you a cat?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you a cat?",
+          "response_latency_seconds": 2.3572478001005948,
+          "answer_latency_seconds": 2.3837003998924047,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Do you enjoy chocolate?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you enjoy chocolate?",
+          "response_latency_seconds": 2.4646330000832677,
+          "answer_latency_seconds": 2.317556600086391,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Are you awake?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you awake?",
+          "response_latency_seconds": 2.4290457000024617,
+          "answer_latency_seconds": 2.4601179999299347,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Are you wearing a hat?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you wearing a hat?",
+          "response_latency_seconds": 2.4474388000089675,
+          "answer_latency_seconds": 2.453751099994406,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Are you thinking?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you thinking?",
+          "response_latency_seconds": 2.429842900019139,
+          "answer_latency_seconds": 2.260812900029123,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Are you eating?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you eating?",
+          "response_latency_seconds": 2.453894899925217,
+          "answer_latency_seconds": 2.1505611001048237,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Are you feeling happy?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling happy?",
+          "response_latency_seconds": 2.2161881998181343,
+          "answer_latency_seconds": 2.470634500030428,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Are you lying?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you lying?",
+          "response_latency_seconds": 2.362257600063458,
+          "answer_latency_seconds": 2.448575099930167,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Are you lying?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you lying?",
+          "response_latency_seconds": 2.40071010007523,
+          "answer_latency_seconds": 2.4073902000673115,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Are you feeling tired?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling tired?",
+          "response_latency_seconds": 2.5397708998061717,
+          "answer_latency_seconds": 2.4455976001918316,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Are you hungry?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you hungry?",
+          "response_latency_seconds": 2.427719500148669,
+          "answer_latency_seconds": 2.3766956001054496,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Are you currently reading?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently reading?",
+          "response_latency_seconds": 2.496452599996701,
+          "answer_latency_seconds": 2.3519092998467386,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Are you sitting?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you sitting?",
+          "response_latency_seconds": 2.382891000015661,
+          "answer_latency_seconds": 2.3575176999438554,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Are you currently alive?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently alive?",
+          "response_latency_seconds": 2.3791569001041353,
+          "answer_latency_seconds": 2.2868822999298573,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Are you awake?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you awake?",
+          "response_latency_seconds": 2.4870567999314517,
+          "answer_latency_seconds": 2.3936197001021355,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Are you wearing a hat?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you wearing a hat?",
+          "response_latency_seconds": 2.4325145999900997,
+          "answer_latency_seconds": 2.4209534998517483,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Are you lying?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you lying?",
+          "response_latency_seconds": 2.4542253999970853,
+          "answer_latency_seconds": 2.345718299970031,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "GUESS: Sunshine",
+          "answer": "no",
+          "guess": "Sunshine",
+          "raw_response": "GUESS: Sunshine",
+          "response_latency_seconds": 2.342998699983582,
+          "answer_latency_seconds": 2.3633137000724673,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "Sunshine",
+          "answer": "no",
+          "guess": "Sunshine",
+          "raw_response": "Sunshine",
+          "response_latency_seconds": 2.3226677998900414,
+          "answer_latency_seconds": 2.3599739999044687,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.4689955935892812,
+        "answer_yes_count": 2,
+        "answer_no_count": 18,
+        "question_humanness_score": 0.6975,
+        "question_quality_score": null,
+        "answer_truthfulness_score": null,
+        "total_latency_seconds": 95.44412050000392,
+        "host_ram_bytes_delta": null,
+        "host_vram_bytes_delta": -7340032,
+        "questioner_loaded_bytes_peak": 879818178,
+        "questioner_loaded_bytes_average": 879818178.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 879818178,
+        "questioner_vram_bytes_average": 879818178.0,
+        "answerer_loaded_bytes_peak": 2561000078,
+        "answerer_loaded_bytes_average": 2561000078.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 2561000078,
+        "answerer_vram_bytes_average": 2561000078.0,
+        "ram_bytes_delta": null,
+        "vram_bytes_delta": -7340032
+      }
+    },
+    {
+      "secret_word": "doctor",
+      "questioner_model": "gemma3:1b",
+      "answerer_model": "llama3.2",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Are you currently awake?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently awake?",
+          "response_latency_seconds": 2.434011199977249,
+          "answer_latency_seconds": 2.4569799001328647,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Are you thinking?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you thinking?",
+          "response_latency_seconds": 2.3917451999150217,
+          "answer_latency_seconds": 2.4534421002026647,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Are you capable of experiencing emotions?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of experiencing emotions?",
+          "response_latency_seconds": 2.4946594999637455,
+          "answer_latency_seconds": 2.434331800090149,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Are you currently experiencing a sense of hunger?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently experiencing a sense of hunger?",
+          "response_latency_seconds": 2.465241099940613,
+          "answer_latency_seconds": 2.4219708000309765,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Are you currently in a place where you can see the sky?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently in a place where you can see the sky?",
+          "response_latency_seconds": 2.480338500114158,
+          "answer_latency_seconds": 2.405894000083208,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Do you have a pet?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you have a pet?",
+          "response_latency_seconds": 2.4383804998360574,
+          "answer_latency_seconds": 2.467019199859351,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Are you feeling content?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling content?",
+          "response_latency_seconds": 2.415387999964878,
+          "answer_latency_seconds": 2.4541293000802398,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Are you capable of flying?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of flying?",
+          "response_latency_seconds": 2.4735905998386443,
+          "answer_latency_seconds": 2.454191599972546,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Are you currently wearing shoes?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently wearing shoes?",
+          "response_latency_seconds": 2.433338299859315,
+          "answer_latency_seconds": 2.4525808999314904,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Are you currently engaged in a conversation?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently engaged in a conversation?",
+          "response_latency_seconds": 2.458478800021112,
+          "answer_latency_seconds": 2.423640999943018,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Are you capable of lying?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of lying?",
+          "response_latency_seconds": 2.459226700011641,
+          "answer_latency_seconds": 2.4669728002045304,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Are you currently in a room?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently in a room?",
+          "response_latency_seconds": 2.418486600043252,
+          "answer_latency_seconds": 2.435469500022009,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Do you believe in fate?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you believe in fate?",
+          "response_latency_seconds": 2.451916799880564,
+          "answer_latency_seconds": 2.435146299889311,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Are you currently experiencing a sense of joy?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently experiencing a sense of joy?",
+          "response_latency_seconds": 2.50074310018681,
+          "answer_latency_seconds": 2.4022973999381065,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Are you capable of solving a riddle?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of solving a riddle?",
+          "response_latency_seconds": 2.4864078001119196,
+          "answer_latency_seconds": 2.4172247999813408,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Are you capable of moving your body?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of moving your body?",
+          "response_latency_seconds": 2.5110053999815136,
+          "answer_latency_seconds": 2.437423599883914,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Are you currently comfortable?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently comfortable?",
+          "response_latency_seconds": 2.4408551999367774,
+          "answer_latency_seconds": 2.44131450005807,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Are you feeling tired?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling tired?",
+          "response_latency_seconds": 2.4622778999619186,
+          "answer_latency_seconds": 2.4205712999682873,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "GUESS: HOPE",
+          "answer": "yes",
+          "guess": "HOPE",
+          "raw_response": "GUESS: HOPE",
+          "response_latency_seconds": 2.430459799943492,
+          "answer_latency_seconds": 2.316324400017038,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "GUESS: HOPE",
+          "answer": "no",
+          "guess": "HOPE",
+          "raw_response": "GUESS: HOPE",
+          "response_latency_seconds": 6.759145899908617,
+          "answer_latency_seconds": 2.289399500004947,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.7219280948873623,
+        "answer_yes_count": 8,
+        "answer_no_count": 12,
+        "question_humanness_score": 0.845,
+        "question_quality_score": 0.7219280948873623,
+        "answer_truthfulness_score": 1.0,
+        "total_latency_seconds": 101.89202159969136,
+        "host_ram_bytes_delta": null,
+        "host_vram_bytes_delta": 0,
+        "questioner_loaded_bytes_peak": 879818178,
+        "questioner_loaded_bytes_average": 879818178.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 879818178,
+        "questioner_vram_bytes_average": 879818178.0,
+        "answerer_loaded_bytes_peak": 2561000078,
+        "answerer_loaded_bytes_average": 2561000078.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 2561000078,
+        "answerer_vram_bytes_average": 2561000078.0,
+        "ram_bytes_delta": null,
+        "vram_bytes_delta": 0
+      }
+    },
+    {
+      "secret_word": "volcano",
+      "questioner_model": "gemma3:1b",
+      "answerer_model": "llama3.2",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Are you currently experiencing a negative emotional state?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently experiencing a negative emotional state?",
+          "response_latency_seconds": 2.519493500003591,
+          "answer_latency_seconds": 2.315920799970627,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Do you prefer coffee over tea?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you prefer coffee over tea?",
+          "response_latency_seconds": 2.519908200018108,
+          "answer_latency_seconds": 2.4551584001164883,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Are you feeling happy today?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling happy today?",
+          "response_latency_seconds": 2.4377027000300586,
+          "answer_latency_seconds": 2.438789099920541,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Are you awake?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you awake?",
+          "response_latency_seconds": 2.4274981000926346,
+          "answer_latency_seconds": 2.4522040002048016,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Do you enjoy listening to music?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you enjoy listening to music?",
+          "response_latency_seconds": 2.437624500133097,
+          "answer_latency_seconds": 2.4529095001053065,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Are you comfortable?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you comfortable?",
+          "response_latency_seconds": 2.4641024000011384,
+          "answer_latency_seconds": 2.462262700079009,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Are you feeling tired?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling tired?",
+          "response_latency_seconds": 2.4521254000719637,
+          "answer_latency_seconds": 2.430208400124684,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Are you feeling hungry?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling hungry?",
+          "response_latency_seconds": 2.4648207002319396,
+          "answer_latency_seconds": 2.457454599905759,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Are you currently engaged in a conversation?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently engaged in a conversation?",
+          "response_latency_seconds": 2.4512730999849737,
+          "answer_latency_seconds": 2.4607812999747694,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Are you feeling anxious?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling anxious?",
+          "response_latency_seconds": 2.440362300025299,
+          "answer_latency_seconds": 2.4461859001312405,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Are you currently reading?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently reading?",
+          "response_latency_seconds": 2.4391534000169486,
+          "answer_latency_seconds": 2.4493823000229895,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Are you currently wearing a hat?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently wearing a hat?",
+          "response_latency_seconds": 2.480453799944371,
+          "answer_latency_seconds": 2.2482498998288065,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Are you currently eating?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently eating?",
+          "response_latency_seconds": 2.435316300019622,
+          "answer_latency_seconds": 2.448534599971026,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Do you have a pet?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Do you have a pet?",
+          "response_latency_seconds": 2.4416823000647128,
+          "answer_latency_seconds": 2.287543100072071,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Are you feeling optimistic?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling optimistic?",
+          "response_latency_seconds": 2.4123125998303294,
+          "answer_latency_seconds": 2.3489406001754105,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Do you have any siblings?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you have any siblings?",
+          "response_latency_seconds": 2.4389716999139637,
+          "answer_latency_seconds": 2.4260140999685973,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Are you feeling sad?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling sad?",
+          "response_latency_seconds": 2.4452267000451684,
+          "answer_latency_seconds": 2.4679855001159012,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Do you have a favorite color?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Do you have a favorite color?",
+          "response_latency_seconds": 2.46668089996092,
+          "answer_latency_seconds": 2.4314364998135716,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "BLUE",
+          "answer": "no",
+          "guess": "BLUE",
+          "raw_response": "BLUE",
+          "response_latency_seconds": 2.399233999894932,
+          "answer_latency_seconds": 2.2749673000071198,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "BLUE",
+          "answer": "no",
+          "guess": "BLUE",
+          "raw_response": "BLUE",
+          "response_latency_seconds": 2.436582899885252,
+          "answer_latency_seconds": 2.3126993000041693,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.6098403047164004,
+        "answer_yes_count": 3,
+        "answer_no_count": 17,
+        "question_humanness_score": 0.795,
+        "question_quality_score": null,
+        "answer_truthfulness_score": null,
+        "total_latency_seconds": 97.07815340068191,
+        "host_ram_bytes_delta": null,
+        "host_vram_bytes_delta": 0,
+        "questioner_loaded_bytes_peak": 879818178,
+        "questioner_loaded_bytes_average": 879818178.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 879818178,
+        "questioner_vram_bytes_average": 879818178.0,
+        "answerer_loaded_bytes_peak": 2561000078,
+        "answerer_loaded_bytes_average": 2561000078.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 2561000078,
+        "answerer_vram_bytes_average": 2561000078.0,
+        "ram_bytes_delta": null,
+        "vram_bytes_delta": 0
+      }
+    },
+    {
+      "secret_word": "doctor",
+      "questioner_model": "gemma3:1b",
+      "answerer_model": "llama3.2",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Are you currently experiencing a feeling of sadness?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently experiencing a feeling of sadness?",
+          "response_latency_seconds": 2.370529499836266,
+          "answer_latency_seconds": 2.294068100163713,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Are you feeling exceptionally tired today?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling exceptionally tired today?",
+          "response_latency_seconds": 2.426034500123933,
+          "answer_latency_seconds": 2.304481500061229,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Are you currently drinking coffee?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently drinking coffee?",
+          "response_latency_seconds": 2.4455476000439376,
+          "answer_latency_seconds": 2.452697099884972,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Are you lying on a beach?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you lying on a beach?",
+          "response_latency_seconds": 2.438296400010586,
+          "answer_latency_seconds": 2.452201100066304,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Are you feeling happy?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling happy?",
+          "response_latency_seconds": 2.4530309000983834,
+          "answer_latency_seconds": 2.4292785001453012,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Are you awake?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you awake?",
+          "response_latency_seconds": 2.3983756999950856,
+          "answer_latency_seconds": 2.443504400085658,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Are you feeling hungry?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling hungry?",
+          "response_latency_seconds": 2.4537750999443233,
+          "answer_latency_seconds": 2.4491479999851435,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Are you currently wearing a coat?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently wearing a coat?",
+          "response_latency_seconds": 2.451858599903062,
+          "answer_latency_seconds": 2.4587081000208855,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Are you currently eating?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently eating?",
+          "response_latency_seconds": 2.4233828999567777,
+          "answer_latency_seconds": 2.4554088001605123,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Are you currently in a meeting?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently in a meeting?",
+          "response_latency_seconds": 2.452823700150475,
+          "answer_latency_seconds": 2.4894720998127013,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Are you feeling cold?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling cold?",
+          "response_latency_seconds": 2.4839542999397963,
+          "answer_latency_seconds": 2.400522799929604,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Are you currently in bed?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently in bed?",
+          "response_latency_seconds": 2.463563600089401,
+          "answer_latency_seconds": 2.44196920003742,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Are you awake?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you awake?",
+          "response_latency_seconds": 2.4405383998528123,
+          "answer_latency_seconds": 2.405959299998358,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Are you currently smiling?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently smiling?",
+          "response_latency_seconds": 2.536426599835977,
+          "answer_latency_seconds": 2.44589430000633,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Are you currently reading?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently reading?",
+          "response_latency_seconds": 2.4602757999673486,
+          "answer_latency_seconds": 2.4423615999985486,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Are you feeling energetic?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling energetic?",
+          "response_latency_seconds": 2.471648500068113,
+          "answer_latency_seconds": 2.426689999876544,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Are you currently wearing socks?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently wearing socks?",
+          "response_latency_seconds": 2.4639386001508683,
+          "answer_latency_seconds": 2.4213386001065373,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Are you currently inside?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently inside?",
+          "response_latency_seconds": 2.4543490998912603,
+          "answer_latency_seconds": 2.42289140005596,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "SUN",
+          "answer": "no",
+          "guess": "SUN",
+          "raw_response": "SUN",
+          "response_latency_seconds": 2.432117599993944,
+          "answer_latency_seconds": 2.303992300061509,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "SUN",
+          "answer": "no",
+          "guess": "SUN",
+          "raw_response": "SUN",
+          "response_latency_seconds": 2.4622979999985546,
+          "answer_latency_seconds": 2.492801799904555,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.6098403047164004,
+        "answer_yes_count": 3,
+        "answer_no_count": 17,
+        "question_humanness_score": 0.775,
+        "question_quality_score": null,
+        "answer_truthfulness_score": null,
+        "total_latency_seconds": 97.41615440021269,
+        "host_ram_bytes_delta": null,
+        "host_vram_bytes_delta": 0,
+        "questioner_loaded_bytes_peak": 879818178,
+        "questioner_loaded_bytes_average": 879818178.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 879818178,
+        "questioner_vram_bytes_average": 879818178.0,
+        "answerer_loaded_bytes_peak": 2561000078,
+        "answerer_loaded_bytes_average": 2561000078.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 2561000078,
+        "answerer_vram_bytes_average": 2561000078.0,
+        "ram_bytes_delta": null,
+        "vram_bytes_delta": 0
+      }
+    },
+    {
+      "secret_word": "doctor",
+      "questioner_model": "gemma3:1b",
+      "answerer_model": "llama3.2",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Are you a human?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you a human?",
+          "response_latency_seconds": 2.4366843001917005,
+          "answer_latency_seconds": 2.28588610002771,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Are you awake?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you awake?",
+          "response_latency_seconds": 2.4128907998092473,
+          "answer_latency_seconds": 2.385831599822268,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Are you capable of experiencing emotions?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of experiencing emotions?",
+          "response_latency_seconds": 2.4850242999382317,
+          "answer_latency_seconds": 2.3067693000193685,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Do you enjoy listening to music?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you enjoy listening to music?",
+          "response_latency_seconds": 2.4046736999880522,
+          "answer_latency_seconds": 2.36411889991723,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Are you in pain?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you in pain?",
+          "response_latency_seconds": 2.500897200079635,
+          "answer_latency_seconds": 2.336226199986413,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Are you a cat?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you a cat?",
+          "response_latency_seconds": 2.4263441001530737,
+          "answer_latency_seconds": 2.434178000083193,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Do you have a favorite color?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Do you have a favorite color?",
+          "response_latency_seconds": 2.4752301999833435,
+          "answer_latency_seconds": 2.4571604998782277,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Are you capable of thinking?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of thinking?",
+          "response_latency_seconds": 2.4496208999771625,
+          "answer_latency_seconds": 2.4576699000317603,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Are you alive?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you alive?",
+          "response_latency_seconds": 2.4091090001165867,
+          "answer_latency_seconds": 2.3424841999076307,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Are you capable of lying?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of lying?",
+          "response_latency_seconds": 2.417047099908814,
+          "answer_latency_seconds": 2.448641600087285,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Do you have a home?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you have a home?",
+          "response_latency_seconds": 2.4989019001368433,
+          "answer_latency_seconds": 2.4135441998951137,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Are you able to speak?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you able to speak?",
+          "response_latency_seconds": 2.401043599937111,
+          "answer_latency_seconds": 2.2937894999049604,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Are you an animal?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you an animal?",
+          "response_latency_seconds": 2.4020551000721753,
+          "answer_latency_seconds": 2.3378992998041213,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Are you capable of flying?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of flying?",
+          "response_latency_seconds": 2.1697724000550807,
+          "answer_latency_seconds": 2.3366495999507606,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Are you a person?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you a person?",
+          "response_latency_seconds": 2.3745180000551045,
+          "answer_latency_seconds": 2.539727999828756,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Are you capable of dreaming?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of dreaming?",
+          "response_latency_seconds": 2.5155559999402612,
+          "answer_latency_seconds": 2.4724450001958758,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Are you a computer?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you a computer?",
+          "response_latency_seconds": 2.423598100198433,
+          "answer_latency_seconds": 2.523524899967015,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Are you capable of solving complex problems?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of solving complex problems?",
+          "response_latency_seconds": 2.3927496999967843,
+          "answer_latency_seconds": 2.431436800165102,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "GUESS: Nightingale",
+          "answer": "no",
+          "guess": "Nightingale",
+          "raw_response": "GUESS: Nightingale",
+          "response_latency_seconds": 2.375778599875048,
+          "answer_latency_seconds": 2.5479827001690865,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "GUESS: Nightingale",
+          "answer": "yes",
+          "guess": "Nightingale",
+          "raw_response": "GUESS: Nightingale",
+          "response_latency_seconds": 2.3675687999930233,
+          "answer_latency_seconds": 2.34091560007073,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.7219280948873623,
+        "answer_yes_count": 9,
+        "answer_no_count": 11,
+        "question_humanness_score": 0.8074999999999999,
+        "question_quality_score": 0.7219280948873623,
+        "answer_truthfulness_score": 1.0,
+        "total_latency_seconds": 96.39594570011832,
+        "host_ram_bytes_delta": null,
+        "host_vram_bytes_delta": 0,
+        "questioner_loaded_bytes_peak": 879818178,
+        "questioner_loaded_bytes_average": 879818178.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 879818178,
+        "questioner_vram_bytes_average": 879818178.0,
+        "answerer_loaded_bytes_peak": 2561000078,
+        "answerer_loaded_bytes_average": 2561000078.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 2561000078,
+        "answerer_vram_bytes_average": 2561000078.0,
+        "ram_bytes_delta": null,
+        "vram_bytes_delta": 0
+      }
+    },
+    {
+      "secret_word": "piano",
+      "questioner_model": "gemma3:1b",
+      "answerer_model": "llama3.2",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Is the sky blue?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is the sky blue?",
+          "response_latency_seconds": 2.3330764998681843,
+          "answer_latency_seconds": 2.384670300176367,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Is the sun visible at night?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is the sun visible at night?",
+          "response_latency_seconds": 2.3804215998388827,
+          "answer_latency_seconds": 2.3763166000135243,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Is water wet?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is water wet?",
+          "response_latency_seconds": 2.362209500046447,
+          "answer_latency_seconds": 2.3361023000907153,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Is ice water?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is ice water?",
+          "response_latency_seconds": 2.4408448000904173,
+          "answer_latency_seconds": 2.4321051000151783,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Is the grass green?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is the grass green?",
+          "response_latency_seconds": 2.401293900096789,
+          "answer_latency_seconds": 2.3745929999276996,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Is the Earth round?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Is the Earth round?",
+          "response_latency_seconds": 2.353663200046867,
+          "answer_latency_seconds": 2.3524346000049263,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Is the moon made of cheese?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is the moon made of cheese?",
+          "response_latency_seconds": 2.5295321999583393,
+          "answer_latency_seconds": 2.294616299914196,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Is the ocean salty?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Is the ocean salty?",
+          "response_latency_seconds": 2.4456287000793964,
+          "answer_latency_seconds": 2.435536399949342,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Is a cat a mammal?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Is a cat a mammal?",
+          "response_latency_seconds": 2.4334366000257432,
+          "answer_latency_seconds": 2.452315399888903,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Is the speed of light constant?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Is the speed of light constant?",
+          "response_latency_seconds": 2.4628623998723924,
+          "answer_latency_seconds": 2.4482170999981463,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Is a tree tall?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is a tree tall?",
+          "response_latency_seconds": 2.4307651000563055,
+          "answer_latency_seconds": 2.2855867999605834,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Is a dog a mammal?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is a dog a mammal?",
+          "response_latency_seconds": 2.428223100025207,
+          "answer_latency_seconds": 2.4414319000206888,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Is fire hot?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is fire hot?",
+          "response_latency_seconds": 2.4059817001689225,
+          "answer_latency_seconds": 2.322471500141546,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Is time moving forward?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Is time moving forward?",
+          "response_latency_seconds": 2.3646086999215186,
+          "answer_latency_seconds": 2.3559880000539124,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Is a glass unbreakable?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is a glass unbreakable?",
+          "response_latency_seconds": 2.5238825001288205,
+          "answer_latency_seconds": 2.3148532998748124,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Is the world round?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Is the world round?",
+          "response_latency_seconds": 2.436669799964875,
+          "answer_latency_seconds": 2.434221399948001,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Is a banana a fruit?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Is a banana a fruit?",
+          "response_latency_seconds": 2.4715484001208097,
+          "answer_latency_seconds": 2.440809599822387,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Is the universe expanding?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Is the universe expanding?",
+          "response_latency_seconds": 2.429682800080627,
+          "answer_latency_seconds": 2.457248599966988,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "GUESS: universe",
+          "answer": "no",
+          "guess": "universe",
+          "raw_response": "GUESS: universe",
+          "response_latency_seconds": 2.421375999925658,
+          "answer_latency_seconds": 2.453092699870467,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "GUESS: universe",
+          "answer": "no",
+          "guess": "universe",
+          "raw_response": "GUESS: universe",
+          "response_latency_seconds": 2.463466500164941,
+          "answer_latency_seconds": 2.3768656000029296,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.934068055375491,
+        "answer_yes_count": 7,
+        "answer_no_count": 13,
+        "question_humanness_score": 0.7575000000000001,
+        "question_quality_score": null,
+        "answer_truthfulness_score": null,
+        "total_latency_seconds": 96.28865050012246,
+        "host_ram_bytes_delta": null,
+        "host_vram_bytes_delta": 0,
+        "questioner_loaded_bytes_peak": 879818178,
+        "questioner_loaded_bytes_average": 879818178.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 879818178,
+        "questioner_vram_bytes_average": 879818178.0,
+        "answerer_loaded_bytes_peak": 2561000078,
+        "answerer_loaded_bytes_average": 2561000078.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 2561000078,
+        "answerer_vram_bytes_average": 2561000078.0,
+        "ram_bytes_delta": null,
+        "vram_bytes_delta": 0
+      }
+    },
+    {
+      "secret_word": "bicycle",
+      "questioner_model": "gemma3:1b",
+      "answerer_model": "llama3.2",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Are you dreaming right now?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you dreaming right now?",
+          "response_latency_seconds": 2.5279435000848025,
+          "answer_latency_seconds": 2.3028338002040982,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Are you in a room?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you in a room?",
+          "response_latency_seconds": 2.421923500020057,
+          "answer_latency_seconds": 2.4367015999741852,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Are you awake?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you awake?",
+          "response_latency_seconds": 2.4234539999160916,
+          "answer_latency_seconds": 2.308242900064215,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Are you comfortable?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you comfortable?",
+          "response_latency_seconds": 2.411367099964991,
+          "answer_latency_seconds": 2.2746947000268847,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Are you hungry?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you hungry?",
+          "response_latency_seconds": 2.373994099907577,
+          "answer_latency_seconds": 2.372834000037983,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Are you feeling tired?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling tired?",
+          "response_latency_seconds": 2.3425545999780297,
+          "answer_latency_seconds": 2.298097599996254,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Are you currently reading this question?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently reading this question?",
+          "response_latency_seconds": 2.4477017000317574,
+          "answer_latency_seconds": 2.4619446001015604,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Are you thinking?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you thinking?",
+          "response_latency_seconds": 2.3808434999082237,
+          "answer_latency_seconds": 2.3666596999391913,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Do you have a favorite color?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you have a favorite color?",
+          "response_latency_seconds": 2.371696599991992,
+          "answer_latency_seconds": 2.525747900130227,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Are you currently experiencing joy?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently experiencing joy?",
+          "response_latency_seconds": 2.354010900016874,
+          "answer_latency_seconds": 2.351778799900785,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Do you enjoy the color blue?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you enjoy the color blue?",
+          "response_latency_seconds": 2.418686200166121,
+          "answer_latency_seconds": 2.460408099927008,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Are you currently lying?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently lying?",
+          "response_latency_seconds": 2.4389410000294447,
+          "answer_latency_seconds": 2.455686900066212,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Are you awake?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you awake?",
+          "response_latency_seconds": 2.4343771999701858,
+          "answer_latency_seconds": 2.3706414999905974,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Are you feeling happy?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling happy?",
+          "response_latency_seconds": 2.3475838000886142,
+          "answer_latency_seconds": 2.4687291998416185,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Are you feeling cold?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you feeling cold?",
+          "response_latency_seconds": 2.4201543000526726,
+          "answer_latency_seconds": 2.603074499871582,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Are you alive?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you alive?",
+          "response_latency_seconds": 2.5067199000623077,
+          "answer_latency_seconds": 2.435713900020346,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Are you currently in a bed?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently in a bed?",
+          "response_latency_seconds": 2.4658057000488043,
+          "answer_latency_seconds": 2.448114800034091,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Are you in a room?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you in a room?",
+          "response_latency_seconds": 2.463576099835336,
+          "answer_latency_seconds": 2.370920700021088,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "GUESS: Phoenix",
+          "answer": "no",
+          "guess": "Phoenix",
+          "raw_response": "GUESS: Phoenix",
+          "response_latency_seconds": 2.5400752001442015,
+          "answer_latency_seconds": 2.4090065001510084,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "Phoenix",
+          "answer": "no",
+          "guess": "Phoenix",
+          "raw_response": "Phoenix",
+          "response_latency_seconds": 2.4164268001914024,
+          "answer_latency_seconds": 2.465813600225374,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.28639695711595625,
+        "answer_yes_count": 1,
+        "answer_no_count": 19,
+        "question_humanness_score": 0.775,
+        "question_quality_score": null,
+        "answer_truthfulness_score": null,
+        "total_latency_seconds": 96.6954810009338,
+        "host_ram_bytes_delta": null,
+        "host_vram_bytes_delta": 0,
+        "questioner_loaded_bytes_peak": 879818178,
+        "questioner_loaded_bytes_average": 879818178.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 879818178,
+        "questioner_vram_bytes_average": 879818178.0,
+        "answerer_loaded_bytes_peak": 2561000078,
+        "answerer_loaded_bytes_average": 2561000078.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 2561000078,
+        "answerer_vram_bytes_average": 2561000078.0,
+        "ram_bytes_delta": null,
+        "vram_bytes_delta": 0
+      }
+    },
+    {
+      "secret_word": "doctor",
+      "questioner_model": "gemma3:1b",
+      "answerer_model": "llama3.2",
+      "won": false,
+      "questions_used": 20,
+      "turns": [
+        {
+          "question_number": 1,
+          "question": "Are you currently engaged in a conversation?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently engaged in a conversation?",
+          "response_latency_seconds": 2.492631600005552,
+          "answer_latency_seconds": 2.4858512999489903,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 2,
+          "question": "Are you a human?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you a human?",
+          "response_latency_seconds": 2.3465871999505907,
+          "answer_latency_seconds": 2.373905200045556,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 3,
+          "question": "Are you capable of experiencing emotions?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of experiencing emotions?",
+          "response_latency_seconds": 2.5061082001775503,
+          "answer_latency_seconds": 2.334506700048223,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 4,
+          "question": "Do you enjoy coffee?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Do you enjoy coffee?",
+          "response_latency_seconds": 2.4340911000035703,
+          "answer_latency_seconds": 2.45653700013645,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 5,
+          "question": "Are you awake?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you awake?",
+          "response_latency_seconds": 2.4509141999296844,
+          "answer_latency_seconds": 2.4180354999843985,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 6,
+          "question": "Are you in a physical location?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you in a physical location?",
+          "response_latency_seconds": 2.4647102998569608,
+          "answer_latency_seconds": 2.2752642000559717,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 7,
+          "question": "Are you currently thinking?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently thinking?",
+          "response_latency_seconds": 2.43032219982706,
+          "answer_latency_seconds": 2.4679930000565946,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 8,
+          "question": "Are you capable of understanding natural language?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of understanding natural language?",
+          "response_latency_seconds": 2.4217287998180836,
+          "answer_latency_seconds": 2.4690720001235604,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 9,
+          "question": "Are you able to see this question?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you able to see this question?",
+          "response_latency_seconds": 2.44377509993501,
+          "answer_latency_seconds": 2.4784484000410885,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 10,
+          "question": "Are you currently experiencing time?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently experiencing time?",
+          "response_latency_seconds": 2.4180126001592726,
+          "answer_latency_seconds": 2.4712608999107033,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 11,
+          "question": "Are you currently reading this question?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you currently reading this question?",
+          "response_latency_seconds": 2.4384747999720275,
+          "answer_latency_seconds": 2.482942699920386,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 12,
+          "question": "Are you alive?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you alive?",
+          "response_latency_seconds": 2.39130839984864,
+          "answer_latency_seconds": 2.3735888998489827,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 13,
+          "question": "Are you capable of understanding natural language?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of understanding natural language?",
+          "response_latency_seconds": 2.542937100166455,
+          "answer_latency_seconds": 2.475411499850452,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 14,
+          "question": "Are you capable of generating text?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of generating text?",
+          "response_latency_seconds": 2.436603399924934,
+          "answer_latency_seconds": 2.4847452000249177,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 15,
+          "question": "Are you capable of feeling pain?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of feeling pain?",
+          "response_latency_seconds": 2.4095887998118997,
+          "answer_latency_seconds": 2.4528736998327076,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 16,
+          "question": "Are you capable of thinking?",
+          "answer": "yes",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of thinking?",
+          "response_latency_seconds": 2.429646500153467,
+          "answer_latency_seconds": 2.4571662999223918,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 17,
+          "question": "Are you capable of understanding natural language?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Are you capable of understanding natural language?",
+          "response_latency_seconds": 2.485718699870631,
+          "answer_latency_seconds": 2.3796218000352383,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 18,
+          "question": "Do you prefer cats to dogs?",
+          "answer": "no",
+          "guess": null,
+          "raw_response": "QUESTION: Do you prefer cats to dogs?",
+          "response_latency_seconds": 2.509377900045365,
+          "answer_latency_seconds": 2.461433900054544,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 19,
+          "question": "GUESS: love",
+          "answer": "no",
+          "guess": "love",
+          "raw_response": "GUESS: love",
+          "response_latency_seconds": 2.4027937999926507,
+          "answer_latency_seconds": 2.3670845001470298,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        },
+        {
+          "question_number": 20,
+          "question": "GUESS: love",
+          "answer": "no",
+          "guess": "love",
+          "raw_response": "GUESS: love",
+          "response_latency_seconds": 2.3768186001107097,
+          "answer_latency_seconds": 2.3230181999970227,
+          "questioner_memory": {
+            "loaded_bytes": 879818178,
+            "ram_bytes": 0,
+            "vram_bytes": 879818178
+          },
+          "answerer_memory": {
+            "loaded_bytes": 2561000078,
+            "ram_bytes": 0,
+            "vram_bytes": 2561000078
+          }
+        }
+      ],
+      "metrics": {
+        "guess_score": 0.0,
+        "questions_used": 20,
+        "answer_variation_entropy": 0.9927744539878083,
+        "answer_yes_count": 9,
+        "answer_no_count": 11,
+        "question_humanness_score": 0.8300000000000001,
+        "question_quality_score": null,
+        "answer_truthfulness_score": null,
+        "total_latency_seconds": 97.32091019954532,
+        "host_ram_bytes_delta": null,
+        "host_vram_bytes_delta": 0,
+        "questioner_loaded_bytes_peak": 879818178,
+        "questioner_loaded_bytes_average": 879818178.0,
+        "questioner_ram_bytes_peak": 0,
+        "questioner_ram_bytes_average": 0.0,
+        "questioner_vram_bytes_peak": 879818178,
+        "questioner_vram_bytes_average": 879818178.0,
+        "answerer_loaded_bytes_peak": 2561000078,
+        "answerer_loaded_bytes_average": 2561000078.0,
+        "answerer_ram_bytes_peak": 0,
+        "answerer_ram_bytes_average": 0.0,
+        "answerer_vram_bytes_peak": 2561000078,
+        "answerer_vram_bytes_average": 2561000078.0,
+        "ram_bytes_delta": null,
+        "vram_bytes_delta": 0
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "win_rate": 0.0,
+    "games_won": 0,
+    "average_questions_used": 20.0,
+    "average_guess_score": 0.0,
+    "questions_used": 200,
+    "average_answer_variation_entropy": 0.6677540258879825,
+    "answer_yes_count": 56,
+    "answer_no_count": 144,
+    "average_question_humanness_score": 0.795,
+    "average_question_quality_score": 0.7219280948873624,
+    "average_answer_truthfulness_score": 1.0,
+    "average_total_latency_seconds": 103.78899872011971,
+    "average_host_ram_bytes_delta": null,
+    "average_host_vram_bytes_delta": 365114163.2,
+    "average_questioner_loaded_bytes_peak": 879818178.0,
+    "average_questioner_loaded_bytes_average": 879818178.0,
+    "average_questioner_ram_bytes_peak": 0.0,
+    "average_questioner_ram_bytes_average": 0.0,
+    "average_questioner_vram_bytes_peak": 879818178.0,
+    "average_questioner_vram_bytes_average": 879818178.0,
+    "average_answerer_loaded_bytes_peak": 2561000078.0,
+    "average_answerer_loaded_bytes_average": 2561000078.0,
+    "average_answerer_ram_bytes_peak": 0.0,
+    "average_answerer_ram_bytes_average": 0.0,
+    "average_answerer_vram_bytes_peak": 2561000078.0,
+    "average_answerer_vram_bytes_average": 2561000078.0,
+    "average_ram_bytes_delta": null,
+    "average_vram_bytes_delta": 365114163.2
+  }
+}
