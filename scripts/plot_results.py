@@ -162,10 +162,7 @@ def _plot_win_rate_heatmap(experiment: Experiment, destination: Path) -> None:
     axis.set_yticks(range(len(labels)), labels=labels)
     axis.set_xlabel("Answerer model")
     axis.set_ylabel("Questioner model")
-    axis.set_title(
-        f"Questioner win rate by pairing\n"
-        f"{experiment.name} — {experiment.status}, {len(experiment.games)} games"
-    )
+    axis.set_title("Pairwise Model Games: Questioner Win Rate")
     for row, rate_row in enumerate(rates):
         for column, rate in enumerate(rate_row):
             count = counts[row][column]
@@ -223,9 +220,7 @@ def _plot_latency(experiment: Experiment, destination: Path) -> None:
     labels = [textwrap.fill(model, width=18) for model in experiment.models]
     axis.set_xticks(positions, labels=labels, rotation=25, ha="right")
     axis.set_ylabel("Median response latency (seconds)")
-    axis.set_title(
-        f"Response latency by role\n{experiment.name} — {len(experiment.games)} games"
-    )
+    axis.set_title("Response Latency by Role")
     axis.legend()
     axis.grid(axis="y", alpha=0.25)
     axis.text(
@@ -360,10 +355,7 @@ def _plot_memory_vs_win_rate(experiment: Experiment, destination: Path) -> bool:
         axis.set_xlim(left=0)
         axis.grid(alpha=0.25)
     axes[0].set_ylabel("Rate")
-    fig.suptitle(
-        f"Loaded memory versus game outcomes\n"
-        f"{experiment.name} — {experiment.status}, {len(experiment.games)} games"
-    )
+    fig.suptitle("Loaded Memory vs. Win Rate by Role")
     fig.text(
         0.5,
         0.01,
