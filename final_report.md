@@ -249,7 +249,7 @@ metadata, with its median peak loaded memory across questioner and answerer
 roles. The measured memory includes runtime overhead and can differ from the
 model's parameter count alone.
 
-![Model parameters compared with loaded memory](plots/01_wsl-pairwise-4models-10-seed519-nothink512_parameters_vs_loaded_memory.png)
+![Model parameters compared with loaded memory](plots/parameters_vs_loaded_memory.png)
 
 ## Future Work
 
