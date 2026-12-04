@@ -133,12 +133,14 @@ empathetic, and runs with as little as 4 GB RAM and 2.5 GB disk space. \\
 ``Better Interaction Language Learning Yield'' model customized for casual,
 human-like conversation; relatively lightweight at 4.1 GB. \\
 \textbf{\hyperlink{ref-gemma}{Gemma}} &
-A lightweight model built on google's gemini model. It is great for summarization,
-analysing texts, logical reasoning and answering questions. All of these qualities 
-make it suitable for for 20 questions. \\
+A lightweight model built on google’s gemini model. It is great for summarization, 
+analysing texts, logical reasoning and answering questions. 
+All of these qualities make it suitable for 20 questions.  \\
 \textbf{\hyperlink{ref-qwen}{Qwen3-abliterated}} &
 Qwen is a lightweight version of qwen3 created with abliteration. 
-Although it specializes in a wide range of fields, we are curious how it would perform for 20 questions games. \\
+Although it specializes in a wide range of fields, 
+we are curious how it would perform for 20 question games.
+\\
 \bottomrule
 \end{tabularx}
 \caption{Candidate LLMs and the properties motivating their inclusion.}
@@ -175,7 +177,7 @@ The scoring functions to develop include:
 \end{itemize}
 
 Our code is located at
-\url{https://github.com/n-man13/CSE519-Final-Project}.
+\href{https://github.com/n-man13/CSE519-Final-Project}{GitHub}.
 
 \section{Experimental Setup and Results}
 
@@ -375,6 +377,11 @@ model combinations work better together than others. We also noticed that
 certain hidden words were guessed more successfully than others. This could
 mean that the difficulty of the word itself played a role in the results,
 rather than the outcome depending entirely on which models were being used.
+Seeing a model with less parameters like Llama outperforming bigger models which 
+use more parameters goes to show that even simpler models can achieve good results.
+This hints to Occam's razor, which suggests that the simplest model is the best.
+
+
 
 There were several limitations to our experiments that may have affected the
 results. One of the biggest was the small selection of only five hidden words.
